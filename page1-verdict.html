@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Verdict | Emergent Diligence | Khosla Ventures</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-elevated: #1a1a24;
+            --border: #2a2a3a;
+            --text-primary: #f5f5f7;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --accent-crimson: #dc2626;
+            --accent-crimson-soft: rgba(220, 38, 38, 0.15);
+            --accent-amber: #f59e0b;
+            --accent-amber-soft: rgba(245, 158, 11, 0.15);
+            --accent-emerald: #10b981;
+            --accent-emerald-soft: rgba(16, 185, 129, 0.15);
+            --accent-violet: #8b5cf6;
+            --khosla-green: #22c55e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--bg-deep); color: var(--text-primary); line-height: 1.6; }
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,10,15,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 0 2rem; }
+        .nav-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .nav-brand { display: flex; align-items: center; gap: 1rem; }
+        .nav-brand-logo { font-family: 'Geist Mono', monospace; font-size: 0.75rem; font-weight: 600; color: var(--khosla-green); letter-spacing: 0.1em; text-transform: uppercase; }
+        .nav-brand-divider { width: 1px; height: 24px; background: var(--border); }
+        .nav-brand-title { font-size: 0.875rem; color: var(--text-secondary); }
+        .nav-links { display: flex; gap: 0.25rem; }
+        .nav-link { font-family: 'Geist Mono', monospace; font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); text-decoration: none; padding: 0.5rem 0.75rem; border-radius: 6px; transition: all 0.2s; }
+        .nav-link:hover { color: var(--text-primary); background: var(--bg-elevated); }
+        .nav-link.active { color: var(--accent-crimson); background: var(--accent-crimson-soft); }
+        main { max-width: 1400px; margin: 0 auto; padding: 100px 2rem 4rem; }
+        .verdict-hero { background: linear-gradient(135deg, var(--accent-crimson-soft) 0%, transparent 50%); border: 1px solid var(--accent-crimson); border-radius: 20px; padding: 3rem; margin-bottom: 3rem; position: relative; overflow: hidden; }
+        .verdict-badge { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Geist Mono', monospace; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-crimson); background: var(--accent-crimson-soft); padding: 0.5rem 1rem; border-radius: 100px; margin-bottom: 1.5rem; border: 1px solid var(--accent-crimson); }
+        .verdict-badge-dot { width: 8px; height: 8px; background: var(--accent-crimson); border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .verdict-headline { font-family: 'Instrument Serif', Georgia, serif; font-size: 3.5rem; font-weight: 400; line-height: 1.1; margin-bottom: 1.5rem; }
+        .verdict-headline em { font-style: italic; color: var(--accent-crimson); }
+        .verdict-subhead { font-size: 1.25rem; color: var(--text-secondary); max-width: 800px; margin-bottom: 2rem; }
+        .verdict-meta { display: flex; gap: 2rem; flex-wrap: wrap; }
+        .verdict-meta-item { display: flex; flex-direction: column; gap: 0.25rem; }
+        .verdict-meta-label { font-family: 'Geist Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+        .verdict-meta-value { font-size: 1.125rem; font-weight: 600; }
+        .verdict-meta-value.highlight { color: var(--accent-crimson); }
+        .countdown-container { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-bottom: 3rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+        .countdown-left { display: flex; align-items: center; gap: 1.5rem; }
+        .countdown-number { font-family: 'Geist Mono', monospace; font-size: 4rem; font-weight: 600; color: var(--accent-crimson); line-height: 1; }
+        .countdown-text h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .countdown-text p { color: var(--text-secondary); font-size: 0.875rem; }
+        .countdown-date { font-family: 'Geist Mono', monospace; font-size: 0.875rem; color: var(--text-secondary); }
+        .core-truth { background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--accent-amber); border-radius: 12px; padding: 2rem; margin-bottom: 3rem; }
+        .core-truth-label { font-family: 'Geist Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-amber); margin-bottom: 0.75rem; }
+        .core-truth-text { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.5rem; line-height: 1.5; }
+        .core-truth-text strong { color: var(--accent-amber); font-weight: 400; }
+        .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+        .section-number { font-family: 'Geist Mono', monospace; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); background: var(--bg-elevated); padding: 0.5rem 0.75rem; border-radius: 6px; }
+        .section-title { font-size: 1.5rem; font-weight: 600; }
+        .disqualifiers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+        @media (max-width: 1024px) { .disqualifiers-grid { grid-template-columns: 1fr; } .verdict-headline { font-size: 2.5rem; } }
+        .disqualifier-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; transition: all 0.3s; }
+        .disqualifier-card:hover { border-color: var(--accent-crimson); transform: translateY(-2px); }
+        .disqualifier-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
+        .disqualifier-icon { width: 48px; height: 48px; background: var(--accent-crimson-soft); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .disqualifier-confidence { font-family: 'Geist Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-emerald); background: var(--accent-emerald-soft); padding: 0.35rem 0.6rem; border-radius: 4px; }
+        .disqualifier-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.75rem; }
+        .disqualifier-claim { margin-bottom: 1rem; }
+        .disqualifier-claim-label { font-family: 'Geist Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.25rem; }
+        .disqualifier-claim-value { font-size: 0.9rem; color: var(--text-secondary); }
+        .disqualifier-reality { background: var(--bg-elevated); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+        .disqualifier-reality-label { font-family: 'Geist Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-crimson); margin-bottom: 0.5rem; }
+        .disqualifier-reality-value { font-size: 0.9rem; }
+        .disqualifier-meaning { font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+        .options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+        @media (max-width: 1024px) { .options-grid { grid-template-columns: 1fr; } }
+        .option-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; position: relative; }
+        .option-card.recommended { border-color: var(--accent-emerald); background: linear-gradient(180deg, var(--accent-emerald-soft) 0%, var(--bg-card) 30%); }
+        .option-card.not-recommended { opacity: 0.7; }
+        .option-badge { position: absolute; top: -12px; right: 1.5rem; font-family: 'Geist Mono', monospace; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.4rem 0.8rem; border-radius: 100px; }
+        .option-badge.recommended { background: var(--accent-emerald); color: var(--bg-deep); }
+        .option-badge.risky { background: var(--accent-crimson); color: white; }
+        .option-badge.cautious { background: var(--accent-amber); color: var(--bg-deep); }
+        .option-letter { font-family: 'Geist Mono', monospace; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .option-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
+        .option-description { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .option-metrics { display: flex; flex-direction: column; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+        .option-metric { display: flex; justify-content: space-between; align-items: center; }
+        .option-metric-label { font-size: 0.8rem; color: var(--text-muted); }
+        .option-metric-value { font-family: 'Geist Mono', monospace; font-size: 0.85rem; font-weight: 500; }
+        .option-metric-value.negative { color: var(--accent-crimson); }
+        .option-metric-value.positive { color: var(--accent-emerald); }
+        .option-metric-value.neutral { color: var(--accent-amber); }
+        .recommended-path { background: linear-gradient(135deg, var(--accent-emerald-soft) 0%, var(--bg-card) 50%); border: 1px solid var(--accent-emerald); border-radius: 20px; padding: 2.5rem; margin-bottom: 3rem; }
+        .recommended-path-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+        .recommended-path-icon { width: 56px; height: 56px; background: var(--accent-emerald); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; }
+        .recommended-path-title-group h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .recommended-path-title-group p { font-size: 0.9rem; color: var(--text-secondary); }
+        .tranches-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        @media (max-width: 1024px) { .tranches-grid { grid-template-columns: 1fr; } }
+        .tranche-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+        .tranche-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+        .tranche-number { font-family: 'Geist Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-emerald); }
+        .tranche-timing { font-family: 'Geist Mono', monospace; font-size: 0.7rem; color: var(--text-muted); }
+        .tranche-amount { font-family: 'Geist Mono', monospace; font-size: 2rem; font-weight: 600; margin-bottom: 1rem; }
+        .tranche-conditions { font-size: 0.85rem; color: var(--text-secondary); }
+        .tranche-conditions strong { color: var(--text-primary); font-weight: 500; }
+        .rejection-signal { background: var(--accent-crimson-soft); border: 1px solid var(--accent-crimson); border-radius: 12px; padding: 1.25rem; display: flex; align-items: flex-start; gap: 1rem; }
+        .rejection-signal-icon { font-size: 1.5rem; }
+        .rejection-signal-text { font-size: 0.9rem; }
+        .rejection-signal-text strong { color: var(--accent-crimson); }
+        .questions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 3rem; }
+        @media (max-width: 768px) { .questions-grid { grid-template-columns: 1fr; } }
+        .question-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; display: flex; align-items: flex-start; gap: 1rem; }
+        .question-number { font-family: 'Geist Mono', monospace; font-size: 0.75rem; font-weight: 600; color: var(--accent-violet); background: rgba(139, 92, 246, 0.15); padding: 0.5rem 0.75rem; border-radius: 6px; white-space: nowrap; }
+        .question-text { font-size: 0.95rem; color: var(--text-secondary); }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid var(--border); margin-top: 3rem; }
+        .page-nav-link { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--text-secondary); font-size: 0.9rem; padding: 1rem 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; transition: all 0.2s; }
+        .page-nav-link:hover { border-color: var(--accent-crimson); color: var(--text-primary); }
+        .page-nav-link.next { margin-left: auto; }
+        .page-nav-text { display: flex; flex-direction: column; }
+        .page-nav-label { font-family: 'Geist Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+        .page-nav-title { font-weight: 500; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <span class="nav-brand-logo">Khosla Ventures</span>
+                <div class="nav-brand-divider"></div>
+                <span class="nav-brand-title">Emergent Confirmatory Diligence</span>
+            </div>
+            <div class="nav-links">
+                <a href="page1-verdict.html" class="nav-link active">Verdict</a>
+                <a href="page2-validation.html" class="nav-link">Validation</a>
+                <a href="page3-market.html" class="nav-link">Market</a>
+                <a href="page4-product.html" class="nav-link">Product</a>
+                <a href="page5-evidence.html" class="nav-link">Evidence</a>
+                <a href="page6-framework.html" class="nav-link">Framework</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <section class="verdict-hero">
+            <div class="verdict-badge"><span class="verdict-badge-dot"></span> Confirmatory Diligence Complete</div>
+            <h1 class="verdict-headline">Do Not Wire — <em>Pause for Validation</em></h1>
+            <p class="verdict-subhead">Emergent exhibits an extraordinary disconnect between claimed commercial success and fundamental validation signals. This is not "promising company with execution risks" — this is missing baseline evidence.</p>
+            <div class="verdict-meta">
+                <div class="verdict-meta-item"><span class="verdict-meta-label">Investment Size</span><span class="verdict-meta-value highlight">$50M</span></div>
+                <div class="verdict-meta-item"><span class="verdict-meta-label">Target</span><span class="verdict-meta-value">Emergent (Vibe Coding)</span></div>
+                <div class="verdict-meta-item"><span class="verdict-meta-label">Analysis Period</span><span class="verdict-meta-value">Jan 1 – Dec 10, 2025</span></div>
+                <div class="verdict-meta-item"><span class="verdict-meta-label">Recommendation</span><span class="verdict-meta-value highlight">CONDITIONAL INVEST</span></div>
+            </div>
+        </section>
+        <div class="countdown-container">
+            <div class="countdown-left">
+                <div class="countdown-number">5</div>
+                <div class="countdown-text"><h3>Days to Wire Decision</h3><p>Time pressure is a negotiation tactic, not a market condition</p></div>
+            </div>
+            <div class="countdown-right"><div class="countdown-date">Wire Deadline: December 15, 2025</div></div>
+        </div>
+        <div class="core-truth">
+            <div class="core-truth-label">The Core Truth in One Sentence</div>
+            <p class="core-truth-text">Emergent has achieved impressive signup velocity but lacks proof of <strong>sustainable engagement</strong>, <strong>product reliability</strong>, or <strong>competitive defensibility</strong> — making this a <strong>metrics-driven mirage</strong> rather than a validated opportunity.</p>
+        </div>
+        <div class="section-header"><span class="section-number">01</span><h2 class="section-title">Three Disqualifying Deficiencies</h2></div>
+        <div class="disqualifiers-grid">
+            <div class="disqualifier-card">
+                <div class="disqualifier-header"><div class="disqualifier-icon">👻</div><span class="disqualifier-confidence">HIGH Confidence</span></div>
+                <h3 class="disqualifier-title">Ghost Community Phenomenon</h3>
+                <div class="disqualifier-claim"><div class="disqualifier-claim-label">Claimed</div><div class="disqualifier-claim-value">1M+ users, 1.5M apps, 180 countries</div></div>
+                <div class="disqualifier-reality"><div class="disqualifier-reality-label">Reality</div><div class="disqualifier-reality-value">ZERO GitHub stars, ZERO Stack Overflow questions, minimal organic discussion</div></div>
+                <p class="disqualifier-meaning">Either engagement is shallow (signups ≠ usage) OR metrics are inflated OR product isn't sticky</p>
+            </div>
+            <div class="disqualifier-card">
+                <div class="disqualifier-header"><div class="disqualifier-icon">🔒</div><span class="disqualifier-confidence">HIGH Confidence</span></div>
+                <h3 class="disqualifier-title">Corporate Opacity</h3>
+                <div class="disqualifier-claim"><div class="disqualifier-claim-label">Expected</div><div class="disqualifier-claim-value">Legal entity, Terms of Service, Privacy Policy, SOC 2</div></div>
+                <div class="disqualifier-reality"><div class="disqualifier-reality-label">Reality</div><div class="disqualifier-reality-value">No identifiable legal entity, ToS returns 404, no security certifications</div></div>
+                <p class="disqualifier-meaning">For a platform handling proprietary code, this represents unquantifiable IP risk. CRITICAL.</p>
+            </div>
+            <div class="disqualifier-card">
+                <div class="disqualifier-header"><div class="disqualifier-icon">⚠️</div><span class="disqualifier-confidence">HIGH Confidence</span></div>
+                <h3 class="disqualifier-title">Systemic Technical Failures</h3>
+                <div class="disqualifier-claim"><div class="disqualifier-claim-label">Claimed</div><div class="disqualifier-claim-value">"Production-ready" apps, fastest ARR in AI history</div></div>
+                <div class="disqualifier-reality"><div class="disqualifier-reality-label">Reality</div><div class="disqualifier-reality-value">Trustpilot 3.0/5, "Error Waking Up Agent" failures, data loss incidents</div></div>
+                <p class="disqualifier-meaning">No status page, no SLA, no uptime metrics. 14-person engineering team overwhelmed.</p>
+            </div>
+        </div>
+        <div class="section-header"><span class="section-number">02</span><h2 class="section-title">Decision Options</h2></div>
+        <div class="options-grid">
+            <div class="option-card not-recommended">
+                <span class="option-badge risky">High Risk</span>
+                <div class="option-letter">Option A</div>
+                <h3 class="option-title">Wire $50M Now</h3>
+                <p class="option-description">Secure position before competitors, ride potential $500M+ outcome. Accept current validation gaps.</p>
+                <div class="option-metrics">
+                    <div class="option-metric"><span class="option-metric-label">Value Destruction Risk</span><span class="option-metric-value negative">65%</span></div>
+                    <div class="option-metric"><span class="option-metric-label">Downside Scenario</span><span class="option-metric-value negative">$50M → $30-40M</span></div>
+                    <div class="option-metric"><span class="option-metric-label">Black Swan Risk</span><span class="option-metric-value negative">5% total loss</span></div>
+                </div>
+            </div>
+            <div class="option-card recommended">
+                <span class="option-badge recommended">Recommended</span>
+                <div class="option-letter">Option B</div>
+                <h3 class="option-title">Conditional Investment</h3>
+                <p class="option-description">$10M now, $40M in tranches tied to operational milestones. De-risks investment, forces discipline.</p>
+                <div class="option-metrics">
+                    <div class="option-metric"><span class="option-metric-label">Structure</span><span class="option-metric-value positive">$10M + $20M + $20M</span></div>
+                    <div class="option-metric"><span class="option-metric-label">Optionality</span><span class="option-metric-value positive">Preserved</span></div>
+                    <div class="option-metric"><span class="option-metric-label">Trade-off</span><span class="option-metric-value neutral">May seek alt capital</span></div>
+                </div>
+            </div>
+            <div class="option-card not-recommended">
+                <span class="option-badge cautious">Cautious</span>
+                <div class="option-letter">Option C</div>
+                <h3 class="option-title">Wait 6-12 Months</h3>
+                <p class="option-description">Let current $23M (Lightspeed) prove operational execution. Monitor status page, community, stability.</p>
+                <div class="option-metrics">
+                    <div class="option-metric"><span class="option-metric-label">Prob. Stability Improves</span><span class="option-metric-value neutral">60%</span></div>
+                    <div class="option-metric"><span class="option-metric-label">Risk: Another VC First</span><span class="option-metric-value neutral">40%</span></div>
+                    <div class="option-metric"><span class="option-metric-label">Valuation Impact</span><span class="option-metric-value negative">1.5-2x higher</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="section-header"><span class="section-number">03</span><h2 class="section-title">Recommended Path: Conditional Investment</h2></div>
+        <div class="recommended-path">
+            <div class="recommended-path-header">
+                <div class="recommended-path-icon">✓</div>
+                <div class="recommended-path-title-group"><h3>Option B: Milestone-Based Structure</h3><p>Propose this structure to Emergent — their response is itself diagnostic</p></div>
+            </div>
+            <div class="tranches-grid">
+                <div class="tranche-card">
+                    <div class="tranche-header"><span class="tranche-number">Tranche 1</span><span class="tranche-timing">Immediate</span></div>
+                    <div class="tranche-amount">$10M</div>
+                    <div class="tranche-conditions"><strong>Conditional on:</strong> Hire VP Engineering (SRE background), launch public status page within 30 days<br><br><strong>Use of Funds:</strong> 100% infrastructure — SRE team, monitoring, SOC 2 prep</div>
+                </div>
+                <div class="tranche-card">
+                    <div class="tranche-header"><span class="tranche-number">Tranche 2</span><span class="tranche-timing">Month 6</span></div>
+                    <div class="tranche-amount">$20M</div>
+                    <div class="tranche-conditions"><strong>Conditional on:</strong> 99.5% uptime × 90 consecutive days, zero data loss × 180 days, Trustpilot >4.0<br><br><strong>Use of Funds:</strong> Sales/marketing expansion with stable platform</div>
+                </div>
+                <div class="tranche-card">
+                    <div class="tranche-header"><span class="tranche-number">Tranche 3</span><span class="tranche-timing">Month 12</span></div>
+                    <div class="tranche-amount">$20M</div>
+                    <div class="tranche-conditions"><strong>Conditional on:</strong> SOC 2 Type 2 certification, $50M+ ARR verified, <15% annual churn<br><br><strong>Use of Funds:</strong> Series B bridge or growth acceleration</div>
+                </div>
+            </div>
+            <div class="rejection-signal">
+                <div class="rejection-signal-icon">🚨</div>
+                <div class="rejection-signal-text"><strong>If Emergent Rejects Conditional Structure:</strong> PASS ENTIRELY. Rejection signals the company is not confident in its ability to execute on operational fundamentals — which validates concerns.</div>
+            </div>
+        </div>
+        <div class="section-header"><span class="section-number">04</span><h2 class="section-title">Key Questions for IC Discussion</h2></div>
+        <div class="questions-grid">
+            <div class="question-card"><span class="question-number">Q1</span><p class="question-text">Why does a platform with 1M claimed users have zero GitHub stars and zero Stack Overflow questions?</p></div>
+            <div class="question-card"><span class="question-number">Q2</span><p class="question-text">Should we invest $50M in a company with no identifiable legal entity and 404 errors on Terms of Service?</p></div>
+            <div class="question-card"><span class="question-number">Q3</span><p class="question-text">Is Trustpilot 3.0/5 acceptable for a developer tool where trust is binary?</p></div>
+            <div class="question-card"><span class="question-number">Q4</span><p class="question-text">What does Google's investment actually validate given they're also a competitor?</p></div>
+            <div class="question-card"><span class="question-number">Q5</span><p class="question-text">Is 5-day deadline a market condition or a negotiation tactic?</p></div>
+            <div class="question-card"><span class="question-number">Q6</span><p class="question-text">What's our thesis for why Emergent wins against Cursor ($29B), Replit ($3B), and free GitHub Copilot?</p></div>
+        </div>
+        <div class="page-nav">
+            <a href="page2-validation.html" class="page-nav-link next"><div class="page-nav-text"><span class="page-nav-label">Next</span><span class="page-nav-title">Validation Failures →</span></div></a>
+        </div>
+    </main>
+</body>
+</html>

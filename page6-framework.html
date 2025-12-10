@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Framework | Emergent Diligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-900: #0a0f1c;
+            --navy-800: #111827;
+            --navy-700: #1e293b;
+            --navy-600: #334155;
+            --slate-400: #94a3b8;
+            --slate-300: #cbd5e1;
+            --white: #ffffff;
+            --teal-500: #14b8a6;
+            --teal-400: #2dd4bf;
+            --teal-600: #0d9488;
+            --emerald-500: #10b981;
+            --emerald-400: #34d399;
+            --amber-500: #f59e0b;
+            --amber-400: #fbbf24;
+            --rose-500: #f43f5e;
+            --rose-400: #fb7185;
+            --blue-500: #3b82f6;
+            --crimson: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--navy-900);
+            color: var(--white);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 15, 28, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(20, 184, 166, 0.2);
+            padding: 0.75rem 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-brand span {
+            color: var(--teal-400);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .nav-tab {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--slate-400);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-tab:hover {
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-tab.active {
+            color: var(--teal-400);
+            background: rgba(20, 184, 166, 0.1);
+        }
+
+        .nav-countdown {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--amber-400);
+        }
+
+        .countdown-pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--amber-400);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        /* Main Content */
+        .main {
+            padding-top: 80px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.15) 0%, rgba(10, 15, 28, 0.95) 50%, rgba(16, 185, 129, 0.1) 100%);
+            border-bottom: 1px solid rgba(20, 184, 166, 0.2);
+            padding: 4rem 2rem;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(20, 184, 166, 0.15);
+            border: 1px solid rgba(20, 184, 166, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--teal-400);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--teal-400) 0%, var(--emerald-400) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--slate-300);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-structure {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .structure-block {
+            background: var(--navy-800);
+            border: 1px solid var(--navy-600);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            min-width: 140px;
+        }
+
+        .structure-amount {
+            font-family: 'Sora', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--teal-400);
+        }
+
+        .structure-label {
+            font-size: 0.875rem;
+            color: var(--slate-400);
+            margin-top: 0.25rem;
+        }
+
+        .structure-arrow {
+            color: var(--slate-400);
+            font-size: 1.5rem;
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--teal-400);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .section-desc {
+            color: var(--slate-400);
+            margin-top: 0.5rem;
+            max-width: 700px;
+        }
+
+        /* Tranche Timeline */
+        .tranche-timeline {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .tranche-card {
+            background: var(--navy-800);
+            border: 2px solid var(--navy-600);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .tranche-card:hover {
+            border-color: var(--teal-500);
+            transform: translateY(-2px);
+        }
+
+        .tranche-card.tranche-1 { border-left: 4px solid var(--teal-500); }
+        .tranche-card.tranche-2 { border-left: 4px solid var(--amber-500); }
+        .tranche-card.tranche-3 { border-left: 4px solid var(--emerald-500); }
+
+        .tranche-header {
+            padding: 1.5rem 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--navy-600);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tranche-title-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .tranche-number {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            background: rgba(20, 184, 166, 0.15);
+            color: var(--teal-400);
+        }
+
+        .tranche-card.tranche-2 .tranche-number {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--amber-400);
+        }
+
+        .tranche-card.tranche-3 .tranche-number {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--emerald-400);
+        }
+
+        .tranche-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .tranche-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .tranche-amount {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--teal-400);
+        }
+
+        .tranche-card.tranche-2 .tranche-amount { color: var(--amber-400); }
+        .tranche-card.tranche-3 .tranche-amount { color: var(--emerald-400); }
+
+        .tranche-timing {
+            font-size: 0.875rem;
+            color: var(--slate-400);
+            background: var(--navy-700);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+        }
+
+        .tranche-body {
+            padding: 2rem;
+        }
+
+        .tranche-section-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--slate-300);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .milestone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .milestone-item {
+            background: var(--navy-700);
+            border-radius: 10px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .milestone-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .milestone-icon.required {
+            background: rgba(220, 38, 38, 0.15);
+        }
+
+        .milestone-icon.target {
+            background: rgba(20, 184, 166, 0.15);
+        }
+
+        .milestone-content h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .milestone-content p {
+            font-size: 0.875rem;
+            color: var(--slate-400);
+        }
+
+        .milestone-deadline {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--amber-400);
+            margin-top: 0.5rem;
+        }
+
+        .use-of-funds {
+            background: var(--navy-700);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .fund-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--navy-600);
+        }
+
+        .fund-item:last-child {
+            border-bottom: none;
+        }
+
+        .fund-label {
+            color: var(--slate-300);
+        }
+
+        .fund-amount {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        /* Decision Gate */
+        .decision-gate {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, var(--navy-800) 100%);
+            border: 2px solid rgba(220, 38, 38, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gate-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .gate-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(220, 38, 38, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .gate-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .gate-content {
+            font-size: 1.125rem;
+            color: var(--slate-300);
+            line-height: 1.8;
+        }
+
+        .gate-highlight {
+            color: var(--crimson);
+            font-weight: 600;
+        }
+
+        /* Scenario Analysis */
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .scenario-card {
+            background: var(--navy-800);
+            border: 2px solid var(--navy-600);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .scenario-card.best { border-top: 4px solid var(--emerald-500); }
+        .scenario-card.likely { border-top: 4px solid var(--amber-500); }
+        .scenario-card.worst { border-top: 4px solid var(--rose-500); }
+
+        .scenario-header {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--navy-600);
+        }
+
+        .scenario-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .scenario-card.best .scenario-label { color: var(--emerald-400); }
+        .scenario-card.likely .scenario-label { color: var(--amber-400); }
+        .scenario-card.worst .scenario-label { color: var(--rose-400); }
+
+        .scenario-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .scenario-probability {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .scenario-card.best .scenario-probability { color: var(--emerald-400); }
+        .scenario-card.likely .scenario-probability { color: var(--amber-400); }
+        .scenario-card.worst .scenario-probability { color: var(--rose-400); }
+
+        .scenario-body {
+            padding: 1.5rem;
+        }
+
+        .scenario-outcome {
+            margin-bottom: 1.5rem;
+        }
+
+        .outcome-label {
+            font-size: 0.75rem;
+            color: var(--slate-400);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .outcome-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .scenario-card.best .outcome-value { color: var(--emerald-400); }
+        .scenario-card.likely .outcome-value { color: var(--amber-400); }
+        .scenario-card.worst .outcome-value { color: var(--rose-400); }
+
+        .scenario-assumptions {
+            background: var(--navy-700);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .assumptions-title {
+            font-size: 0.75rem;
+            color: var(--slate-400);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+
+        .assumption-item {
+            font-size: 0.875rem;
+            color: var(--slate-300);
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--navy-600);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .assumption-item:last-child {
+            border-bottom: none;
+        }
+
+        .assumption-item::before {
+            content: "→";
+            color: var(--slate-400);
+        }
+
+        /* Expected Value */
+        .ev-section {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.1) 0%, var(--navy-800) 100%);
+            border: 2px solid rgba(20, 184, 166, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .ev-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ev-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .ev-result {
+            text-align: right;
+        }
+
+        .ev-label {
+            font-size: 0.875rem;
+            color: var(--slate-400);
+        }
+
+        .ev-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--teal-400);
+        }
+
+        .ev-calculation {
+            background: var(--navy-700);
+            border-radius: 10px;
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .ev-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--navy-600);
+        }
+
+        .ev-row:last-child {
+            border-bottom: none;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            border-top: 2px solid var(--teal-500);
+        }
+
+        .ev-row.best { color: var(--emerald-400); }
+        .ev-row.likely { color: var(--amber-400); }
+        .ev-row.worst { color: var(--rose-400); }
+        .ev-row.total { color: var(--teal-400); font-weight: 700; font-size: 1.1rem; }
+
+        /* Action Checklist */
+        .checklist {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .checklist-item {
+            background: var(--navy-800);
+            border: 2px solid var(--navy-600);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .checklist-item:hover {
+            border-color: var(--teal-500);
+        }
+
+        .checklist-number {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--teal-500) 0%, var(--emerald-500) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Sora', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .checklist-content h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .checklist-content p {
+            font-size: 0.875rem;
+            color: var(--slate-400);
+        }
+
+        .checklist-deadline {
+            text-align: right;
+        }
+
+        .deadline-label {
+            font-size: 0.75rem;
+            color: var(--slate-400);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .deadline-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            color: var(--amber-400);
+            font-weight: 600;
+        }
+
+        /* Final Verdict */
+        .final-verdict {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.15) 0%, var(--navy-800) 50%, rgba(16, 185, 129, 0.1) 100%);
+            border: 2px solid var(--teal-500);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .verdict-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--teal-500) 0%, var(--emerald-500) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .verdict-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--teal-400) 0%, var(--emerald-400) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .verdict-text {
+            font-size: 1.25rem;
+            color: var(--slate-300);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .verdict-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .verdict-btn {
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-family: 'Sora', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .verdict-btn.primary {
+            background: linear-gradient(135deg, var(--teal-500) 0%, var(--emerald-500) 100%);
+            color: var(--white);
+        }
+
+        .verdict-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.3);
+        }
+
+        .verdict-btn.secondary {
+            background: var(--navy-700);
+            border: 2px solid var(--navy-600);
+            color: var(--slate-300);
+        }
+
+        .verdict-btn.secondary:hover {
+            border-color: var(--teal-500);
+            color: var(--white);
+        }
+
+        /* Divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--navy-600), transparent);
+            margin: 0 2rem;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--navy-600);
+        }
+
+        .comparison-table th {
+            background: var(--navy-700);
+            font-family: 'Sora', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--slate-300);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .comparison-table td {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .table-highlight {
+            color: var(--teal-400);
+            font-weight: 600;
+        }
+
+        /* Risk Matrix */
+        .risk-matrix {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .risk-item {
+            background: var(--navy-700);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .risk-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .risk-label {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+        }
+
+        .risk-level {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+        }
+
+        .risk-level.high {
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--rose-400);
+        }
+
+        .risk-level.medium {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--amber-400);
+        }
+
+        .risk-level.low {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--emerald-400);
+        }
+
+        .risk-description {
+            font-size: 0.875rem;
+            color: var(--slate-400);
+            margin-bottom: 1rem;
+        }
+
+        .risk-mitigation {
+            font-size: 0.875rem;
+            color: var(--teal-400);
+            padding-left: 1rem;
+            border-left: 2px solid var(--teal-500);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--navy-800);
+            border-top: 1px solid var(--navy-600);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 0.875rem;
+            color: var(--slate-400);
+        }
+
+        .footer-text strong {
+            color: var(--teal-400);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .risk-matrix {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                padding: 0.75rem 1rem;
+            }
+
+            .nav-tabs {
+                display: none;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-structure {
+                flex-direction: column;
+            }
+
+            .structure-arrow {
+                transform: rotate(90deg);
+            }
+
+            .section {
+                padding: 2rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .tranche-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .tranche-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .milestone-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scenario-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checklist-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .checklist-number {
+                margin: 0 auto;
+            }
+
+            .checklist-deadline {
+                text-align: center;
+            }
+
+            .ev-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .ev-result {
+                text-align: center;
+            }
+
+            .verdict-actions {
+                flex-direction: column;
+            }
+
+            .verdict-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <span>⬡</span> Emergent Diligence
+            </div>
+            <div class="nav-tabs">
+                <a href="page1-verdict.html" class="nav-tab">Verdict</a>
+                <a href="page2-validation.html" class="nav-tab">Validation</a>
+                <a href="page3-market.html" class="nav-tab">Market</a>
+                <a href="page4-product.html" class="nav-tab">Product</a>
+                <a href="page5-evidence.html" class="nav-tab">Evidence</a>
+                <a href="page6-framework.html" class="nav-tab active">Framework</a>
+            </div>
+            <div class="nav-countdown">
+                <div class="countdown-pulse"></div>
+                5 days to decision
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-badge">
+                    📋 PAGE 6 OF 6 — INVESTMENT FRAMEWORK
+                </div>
+                <h1 class="hero-title">Recommended Structure</h1>
+                <p class="hero-subtitle">
+                    A milestone-gated approach that protects capital while preserving upside. 
+                    If Emergent rejects these terms, that itself is a signal.
+                </p>
+                <div class="hero-structure">
+                    <div class="structure-block">
+                        <div class="structure-amount">$10M</div>
+                        <div class="structure-label">Tranche 1</div>
+                    </div>
+                    <div class="structure-arrow">→</div>
+                    <div class="structure-block">
+                        <div class="structure-amount">$20M</div>
+                        <div class="structure-label">Tranche 2</div>
+                    </div>
+                    <div class="structure-arrow">→</div>
+                    <div class="structure-block">
+                        <div class="structure-amount">$20M</div>
+                        <div class="structure-label">Tranche 3</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tranche Details -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-label">Capital Deployment</div>
+                <h2 class="section-title">Milestone-Gated Tranches</h2>
+                <p class="section-desc">
+                    Each tranche requires validated proof of operational capability before release. 
+                    This structure de-risks the investment while providing Emergent with growth capital.
+                </p>
+            </div>
+
+            <div class="tranche-timeline">
+                <!-- Tranche 1 -->
+                <div class="tranche-card tranche-1">
+                    <div class="tranche-header">
+                        <div class="tranche-title-group">
+                            <span class="tranche-number">T1</span>
+                            <h3 class="tranche-title">Foundation Tranche</h3>
+                        </div>
+                        <div class="tranche-meta">
+                            <span class="tranche-amount">$10,000,000</span>
+                            <span class="tranche-timing">📅 Immediate upon signing</span>
+                        </div>
+                    </div>
+                    <div class="tranche-body">
+                        <div class="tranche-section-title">Required Milestones (Before Release)</div>
+                        <div class="milestone-grid">
+                            <div class="milestone-item">
+                                <div class="milestone-icon required">👤</div>
+                                <div class="milestone-content">
+                                    <h4>VP Engineering Hire</h4>
+                                    <p>Signed offer letter from experienced VP Eng with relevant infrastructure scaling background</p>
+                                    <div class="milestone-deadline">⏱️ Within 30 days of signing</div>
+                                </div>
+                            </div>
+                            <div class="milestone-item">
+                                <div class="milestone-icon required">📊</div>
+                                <div class="milestone-content">
+                                    <h4>Public Status Page</h4>
+                                    <p>Live status.emergent.sh with uptime monitoring, incident history, and real-time metrics</p>
+                                    <div class="milestone-deadline">⏱️ Within 30 days of signing</div>
+                                </div>
+                            </div>
+                            <div class="milestone-item">
+                                <div class="milestone-icon required">📜</div>
+                                <div class="milestone-content">
+                                    <h4>Legal Entity Verification</h4>
+                                    <p>Confirmed Delaware C-Corp with proper documentation, ToS, and Privacy Policy</p>
+                                    <div class="milestone-deadline">⏱️ Before wire</div>
+                                </div>
+                            </div>
+                            <div class="milestone-item">
+                                <div class="milestone-icon required">📈</div>
+                                <div class="milestone-content">
+                                    <h4>Data Room Access</h4>
+                                    <p>Full access to financial statements, cohort analysis, and retention metrics</p>
+                                    <div class="milestone-deadline">⏱️ Before wire</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tranche-section-title">Use of Funds</div>
+                        <div class="use-of-funds">
+                            <div class="fund-item">
+                                <span class="fund-label">Engineering Team Expansion</span>
+                                <span class="fund-amount">$4,000,000</span>
+                            </div>
+                            <div class="fund-item">
+                                <span class="fund-label">Infrastructure & Reliability</span>
+                                <span class="fund-amount">$3,000,000</span>
+                            </div>
+                            <div class="fund-item">
+                                <span class="fund-label">Security & Compliance</span>
+                                <span class="fund-amount">$2,000,000</span>
+                            </div>
+                            <div class="fund-item">
+                                <span class="fund-label">Working Capital Buffer</span>
+                                <span class="fund-amount">$1,000,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tranche 2 -->
+                <div class="tranche-card tranche-2">
+                    <div class="tranche-header">
+                        <div class="tranche-title-group">
+                            <span class="tranche-number">T2</span>
+                            <h3 class="tranche-title">Scale Tranche</h3>
+                        </div>
+                        <div class="tranche-meta">
+                            <span class="tranche-amount">$20,000,000</span>
+                            <span class="tranche-timing">📅 Month 6 (if milestones met)</span>
+                        </div>
+                    </div>
+                    <div class="tranche-body">
+                        <div class="tranche-section-title">Required Milestones (Before Release)</div>
+                        <div class="milestone-grid">
+                            <div class="milestone-item">
+                                <div class="milestone-icon target">🎯</div>
+                                <div class="milestone-content">
+                                    <h4>99.5% Uptime × 90 Days</h4>
+                                    <p>Documented via public status page with no more than 4.38 hours total downtime</p>
+                                </div>
+                            </div>
+                            <div class="milestone-item">
+                                <div class="milestone-icon target">⭐</div>
+                                <div class="milestone-content">
+                                    <h4>Trustpilot Score >4.0</h4>
+                                    <p>Sustained improvement from current 3.0 rating with minimum 200 reviews</p>
+                                </div>
+                            </div>
+                            <div class="milestone-item">
+                                <div class="milestone-icon target">📉</div>
+                                <div class="milestone-content">
+                                    <h4>Monthly Churn <15%</h4>
+                                    <p>Verified through cohort analysis with third-party audit</p>
+                                </div>
+                            </div>
+                            <div class="milestone-item">
+                                <div class="milestone-icon target">👥</div>
+                                <div class="milestone-content">
+                                    <h4>3 Enterprise References</h4>
+                                    <p>Named logos with >$100K ACV willing to serve as references</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tranche-section-title">Use of Funds</div>
+                        <div class="use-of-funds">
+                            <div class="fund-item">
+                                <span class="fund-label">Go-to-Market Expansion</span>
+                                <span class="fund-amount">$8,000,000</span>
+                            </div>
+                            <div class="fund-item">
+                                <span class="fund-label">Product Development</span>
+                                <span class="fund-amount">$6,000,000</span>
+                            </div>
+                            <div class="fund-item">
+                                <span class="fund-label">Enterprise Sales Team</span>
+                                <span class="fund-amount">$4,000,000</span>
+                            </div>
+                            <div class="fund-item">
+                                <span class="fund-label">Operations & Support</span>
+                                <span class="fund-amount">$2,000,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tranche 3 -->
+                <div class="tranche-card tranche-3">
+                    <div class="tranche-header">
+                        <div class="tranche-title-group">
+                            <span class="tranche-number">T3</span>
+                            <h3 class="tranche-title">Expansion Tranche</h3>
+                        </div>
+                        <div class="tranche-meta">
+                            <span class="tranche-amount">$20,000,000</span>
+                            <span class="tranche-timing">📅 Month 12 (if milestones met)</span>
+                        </div>
+                    </div>
+                    <div class="tranche-body">
+                        <div class="tranche-section-title">Required Milestones (Before Release)</div>
+                        <div class="milestone-grid">
+                            <div class="milestone-item">
+                                <div class="milestone-icon target">🔐</div>
+                                <div class="milestone-content">
+                                    <h4>SOC 2 Type 2 Certification</h4>
+                                    <p>Completed audit with no critical findings, report available for enterprise customers</p>
+                                </div>
+                            </div>
+                            <div class="milestone-item">
+                                <div class="milestone-icon target">💰</div>
+                                <div class="milestone-content">
+                                    <h4>$50M+ ARR (Verified)</h4>
+                                    <p>Third-party verified revenue with clear breakdown by segment</p>
+                                </div>
+                            </div>
+                            <div class="milestone-item">
+                                <div class="milestone-icon target">📊</div>
+                                <div class="milestone-content">
+                                    <h4>Net Revenue Retention >100%</h4>
+                                    <p>Demonstrated expansion revenue exceeding churn</p>
+                                </div>
+                            </div>
+                            <div class="milestone-item">
+                                <div class="milestone-icon target">🌐</div>
+                                <div class="milestone-content">
+                                    <h4>Community Formation</h4>
+                                    <p>1,000+ GitHub stars, active Discord with 5,000+ members, Stack Overflow presence</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tranche-section-title">Use of Funds</div>
+                        <div class="use-of-funds">
+                            <div class="fund-item">
+                                <span class="fund-label">International Expansion</span>
+                                <span class="fund-amount">$8,000,000</span>
+                            </div>
+                            <div class="fund-item">
+                                <span class="fund-label">Platform Development</span>
+                                <span class="fund-amount">$5,000,000</span>
+                            </div>
+                            <div class="fund-item">
+                                <span class="fund-label">Strategic Partnerships</span>
+                                <span class="fund-amount">$4,000,000</span>
+                            </div>
+                            <div class="fund-item">
+                                <span class="fund-label">M&A Reserve</span>
+                                <span class="fund-amount">$3,000,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decision Gate Warning -->
+            <div class="decision-gate">
+                <div class="gate-header">
+                    <div class="gate-icon">⚠️</div>
+                    <h3 class="gate-title">Critical Decision Gate</h3>
+                </div>
+                <div class="gate-content">
+                    If Emergent <span class="gate-highlight">rejects milestone-based funding</span> in favor of a single $50M wire, 
+                    this should be interpreted as a <span class="gate-highlight">PASS signal</span>. Companies confident in their 
+                    trajectory welcome accountability. Resistance to validation requirements suggests the claimed metrics 
+                    may not withstand scrutiny. The structure protects both parties—Khosla from capital loss, Emergent from 
+                    unrealistic growth expectations.
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Scenario Analysis -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-label">Probability-Weighted Outcomes</div>
+                <h2 class="section-title">Scenario Analysis</h2>
+                <p class="section-desc">
+                    Three potential outcomes with probability estimates based on available evidence. 
+                    Expected value calculation informs whether conditional investment makes sense.
+                </p>
+            </div>
+
+            <div class="scenario-grid">
+                <!-- Best Case -->
+                <div class="scenario-card best">
+                    <div class="scenario-header">
+                        <div class="scenario-label">Best Case</div>
+                        <h3 class="scenario-title">Category Winner</h3>
+                        <div class="scenario-probability">25%</div>
+                    </div>
+                    <div class="scenario-body">
+                        <div class="scenario-outcome">
+                            <div class="outcome-label">Exit Multiple on $50M</div>
+                            <div class="outcome-value">8-15x → $400M-$750M</div>
+                        </div>
+                        <div class="scenario-assumptions">
+                            <div class="assumptions-title">Assumptions Required</div>
+                            <div class="assumption-item">Ghost community is fixable, not fundamental</div>
+                            <div class="assumption-item">Technical issues resolved within 6 months</div>
+                            <div class="assumption-item">Enterprise adoption materializes at scale</div>
+                            <div class="assumption-item">Survives GitHub Copilot Free competition</div>
+                            <div class="assumption-item">Achieves $100M+ ARR by 2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Most Likely -->
+                <div class="scenario-card likely">
+                    <div class="scenario-header">
+                        <div class="scenario-label">Most Likely</div>
+                        <h3 class="scenario-title">Struggling Competitor</h3>
+                        <div class="scenario-probability">50%</div>
+                    </div>
+                    <div class="scenario-body">
+                        <div class="scenario-outcome">
+                            <div class="outcome-label">Exit Multiple on $50M</div>
+                            <div class="outcome-value">0.5-2x → $25M-$100M</div>
+                        </div>
+                        <div class="scenario-assumptions">
+                            <div class="assumptions-title">Assumptions Required</div>
+                            <div class="assumption-item">Retention issues persist despite investment</div>
+                            <div class="assumption-item">Market consolidation squeezes margins</div>
+                            <div class="assumption-item">Community never forms organically</div>
+                            <div class="assumption-item">Acqui-hire or distressed sale likely</div>
+                            <div class="assumption-item">$30-50M ARR plateau</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Worst Case -->
+                <div class="scenario-card worst">
+                    <div class="scenario-header">
+                        <div class="scenario-label">Worst Case</div>
+                        <h3 class="scenario-title">Category Casualty</h3>
+                        <div class="scenario-probability">25%</div>
+                    </div>
+                    <div class="scenario-body">
+                        <div class="scenario-outcome">
+                            <div class="outcome-label">Exit Multiple on $50M</div>
+                            <div class="outcome-value">0x → Total Loss</div>
+                        </div>
+                        <div class="scenario-assumptions">
+                            <div class="assumptions-title">Risk Factors</div>
+                            <div class="assumption-item">Metrics were significantly inflated</div>
+                            <div class="assumption-item">Technical debt proves insurmountable</div>
+                            <div class="assumption-item">Key team members depart post-funding</div>
+                            <div class="assumption-item">Market timing was already past peak</div>
+                            <div class="assumption-item">Shutdown within 18-24 months</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expected Value -->
+            <div class="ev-section">
+                <div class="ev-header">
+                    <h3 class="ev-title">Expected Value Calculation</h3>
+                    <div class="ev-result">
+                        <div class="ev-label">Probability-Weighted Return</div>
+                        <div class="ev-value">1.1-2.3x</div>
+                    </div>
+                </div>
+                <div class="ev-calculation">
+                    <div class="ev-row best">
+                        <span>Best Case (25%):</span>
+                        <span>$575M avg × 0.25 = $143.75M</span>
+                    </div>
+                    <div class="ev-row likely">
+                        <span>Most Likely (50%):</span>
+                        <span>$62.5M avg × 0.50 = $31.25M</span>
+                    </div>
+                    <div class="ev-row worst">
+                        <span>Worst Case (25%):</span>
+                        <span>$0M × 0.25 = $0M</span>
+                    </div>
+                    <div class="ev-row total">
+                        <span>Expected Value on $50M:</span>
+                        <span>$175M (3.5x) — but only with milestone gates</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Risk Matrix -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-label">Risk Assessment</div>
+                <h2 class="section-title">Key Risks & Mitigations</h2>
+                <p class="section-desc">
+                    Primary risks identified through diligence and how the tranched structure addresses each.
+                </p>
+            </div>
+
+            <div class="risk-matrix">
+                <div class="risk-item">
+                    <div class="risk-header">
+                        <span class="risk-label">Metrics Inflation Risk</span>
+                        <span class="risk-level high">HIGH</span>
+                    </div>
+                    <p class="risk-description">
+                        Claimed 1M users and $25M ARR may not reflect engaged, paying customers. 
+                        Ghost community signals disconnect between signups and actual usage.
+                    </p>
+                    <p class="risk-mitigation">
+                        <strong>Mitigation:</strong> Require third-party verified cohort analysis before T1, 
+                        NRR validation before T2, audited financials before T3.
+                    </p>
+                </div>
+
+                <div class="risk-item">
+                    <div class="risk-header">
+                        <span class="risk-label">Technical Debt Risk</span>
+                        <span class="risk-level high">HIGH</span>
+                    </div>
+                    <p class="risk-description">
+                        14 engineers supporting 1M users (71K:1 ratio) indicates infrastructure strain. 
+                        "Error Waking Up Agent" failures and no status page suggest systemic issues.
+                    </p>
+                    <p class="risk-mitigation">
+                        <strong>Mitigation:</strong> VP Eng hire before T1, 99.5% uptime for 90 days before T2, 
+                        SOC 2 completion before T3.
+                    </p>
+                </div>
+
+                <div class="risk-item">
+                    <div class="risk-header">
+                        <span class="risk-label">Market Timing Risk</span>
+                        <span class="risk-level medium">MEDIUM</span>
+                    </div>
+                    <p class="risk-description">
+                        GitHub Copilot Free launch (Dec 2025) commoditizes basic AI coding. 
+                        Category may consolidate to 2-3 winners before Emergent can differentiate.
+                    </p>
+                    <p class="risk-mitigation">
+                        <strong>Mitigation:</strong> Tranched structure preserves optionality. If market shifts 
+                        unfavorably, remaining tranches can be withheld.
+                    </p>
+                </div>
+
+                <div class="risk-item">
+                    <div class="risk-header">
+                        <span class="risk-label">Execution Risk</span>
+                        <span class="risk-level medium">MEDIUM</span>
+                    </div>
+                    <p class="risk-description">
+                        Rapid growth without operational maturity. No enterprise logos despite 1M users. 
+                        Team may not have experience scaling past current stage.
+                    </p>
+                    <p class="risk-mitigation">
+                        <strong>Mitigation:</strong> Board seat with veto rights on executive hires. 
+                        Enterprise reference requirement before T2.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Immediate Actions -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-label">Action Items</div>
+                <h2 class="section-title">Immediate Next Steps</h2>
+                <p class="section-desc">
+                    Five actions to complete within the 5-day decision window.
+                </p>
+            </div>
+
+            <div class="checklist">
+                <div class="checklist-item">
+                    <div class="checklist-number">1</div>
+                    <div class="checklist-content">
+                        <h4>Present Tranched Structure to Emergent</h4>
+                        <p>Share proposed $10M + $20M + $20M structure with milestone requirements. Gauge reaction—resistance to terms is informative.</p>
+                    </div>
+                    <div class="checklist-deadline">
+                        <div class="deadline-label">Deadline</div>
+                        <div class="deadline-value">Day 1</div>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-number">2</div>
+                    <div class="checklist-content">
+                        <h4>Request Data Room Access</h4>
+                        <p>Demand full cohort retention data, MRR breakdown by segment, and customer acquisition cost analysis. Refusal is a red flag.</p>
+                    </div>
+                    <div class="checklist-deadline">
+                        <div class="deadline-label">Deadline</div>
+                        <div class="deadline-value">Day 1</div>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-number">3</div>
+                    <div class="checklist-content">
+                        <h4>Schedule Reference Calls</h4>
+                        <p>Request 3-5 customer references (paying accounts >6 months). Focus on enterprise customers if they exist.</p>
+                    </div>
+                    <div class="checklist-deadline">
+                        <div class="deadline-label">Deadline</div>
+                        <div class="deadline-value">Day 2</div>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-number">4</div>
+                    <div class="checklist-content">
+                        <h4>Verify Legal Entity & Compliance</h4>
+                        <p>Confirm Delaware C-Corp status, review ToS/Privacy Policy (or confirm they'll be published), assess SOC 2 timeline.</p>
+                    </div>
+                    <div class="checklist-deadline">
+                        <div class="deadline-label">Deadline</div>
+                        <div class="deadline-value">Day 3</div>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-number">5</div>
+                    <div class="checklist-content">
+                        <h4>IC Decision Meeting</h4>
+                        <p>Present findings and recommendation to investment committee. Decision: Wire conditionally, wire unconditionally, or pass.</p>
+                    </div>
+                    <div class="checklist-deadline">
+                        <div class="deadline-label">Deadline</div>
+                        <div class="deadline-value">Day 5</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Investment Comparison -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-label">Decision Matrix</div>
+                <h2 class="section-title">Investment Options Compared</h2>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Factor</th>
+                        <th>Option A: Wire $50M</th>
+                        <th>Option B: Tranched (Recommended)</th>
+                        <th>Option C: Pass</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Capital at Risk</td>
+                        <td>$50,000,000</td>
+                        <td class="table-highlight">$10,000,000 initial</td>
+                        <td>$0</td>
+                    </tr>
+                    <tr>
+                        <td>Downside Protection</td>
+                        <td>None</td>
+                        <td class="table-highlight">Milestone gates</td>
+                        <td>Full</td>
+                    </tr>
+                    <tr>
+                        <td>Upside Exposure</td>
+                        <td>Full ($50M position)</td>
+                        <td class="table-highlight">Full ($50M committed)</td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td>Validation Timeline</td>
+                        <td>Post-investment</td>
+                        <td class="table-highlight">Built into structure</td>
+                        <td>N/A</td>
+                    </tr>
+                    <tr>
+                        <td>Signal if Rejected</td>
+                        <td>N/A</td>
+                        <td class="table-highlight">Informative (PASS)</td>
+                        <td>N/A</td>
+                    </tr>
+                    <tr>
+                        <td>Expected Value</td>
+                        <td>Negative (current evidence)</td>
+                        <td class="table-highlight">Positive (with gates)</td>
+                        <td>$0</td>
+                    </tr>
+                    <tr>
+                        <td>Recommendation</td>
+                        <td style="color: var(--rose-400);">❌ Do Not Wire</td>
+                        <td class="table-highlight">✅ Recommended</td>
+                        <td>Acceptable Alternative</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Final Verdict -->
+        <section class="section">
+            <div class="final-verdict">
+                <div class="verdict-icon">📋</div>
+                <h2 class="verdict-title">Final Recommendation</h2>
+                <p class="verdict-text">
+                    <strong>DO NOT WIRE $50M UNCONDITIONALLY.</strong><br><br>
+                    Proceed with Option B: $10M + $20M + $20M milestone-gated structure. 
+                    This preserves upside exposure while protecting capital through validated proof points. 
+                    If Emergent rejects this structure, interpret that as confirmation of the risks identified 
+                    in this diligence and PASS on the investment entirely.
+                </p>
+                <div class="verdict-actions">
+                    <a href="page1-verdict.html" class="verdict-btn primary">← Review Executive Verdict</a>
+                    <a href="page2-validation.html" class="verdict-btn secondary">Review Validation Failures</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">
+            Emergent Investment Diligence | <strong>Khosla Ventures</strong> | Prepared December 2025 | Page 6 of 6
+        </p>
+    </footer>
+</body>
+</html>

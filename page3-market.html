@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Reality | Emergent Diligence | Khosla Ventures</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-elevated: #1a1a24;
+            --border: #2a2a3a;
+            --text-primary: #f5f5f7;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --accent-violet: #8b5cf6;
+            --accent-violet-soft: rgba(139, 92, 246, 0.15);
+            --accent-crimson: #dc2626;
+            --accent-crimson-soft: rgba(220, 38, 38, 0.15);
+            --accent-amber: #f59e0b;
+            --accent-amber-soft: rgba(245, 158, 11, 0.15);
+            --accent-emerald: #10b981;
+            --accent-emerald-soft: rgba(16, 185, 129, 0.15);
+            --accent-blue: #3b82f6;
+            --accent-blue-soft: rgba(59, 130, 246, 0.15);
+            --khosla-green: #22c55e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--bg-deep); color: var(--text-primary); line-height: 1.6; }
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,10,15,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 0 2rem; }
+        .nav-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .nav-brand { display: flex; align-items: center; gap: 1rem; }
+        .nav-brand-logo { font-family: 'Geist Mono', monospace; font-size: 0.75rem; font-weight: 600; color: var(--khosla-green); letter-spacing: 0.1em; text-transform: uppercase; }
+        .nav-brand-divider { width: 1px; height: 24px; background: var(--border); }
+        .nav-brand-title { font-size: 0.875rem; color: var(--text-secondary); }
+        .nav-links { display: flex; gap: 0.25rem; }
+        .nav-link { font-family: 'Geist Mono', monospace; font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); text-decoration: none; padding: 0.5rem 0.75rem; border-radius: 6px; transition: all 0.2s; }
+        .nav-link:hover { color: var(--text-primary); background: var(--bg-elevated); }
+        .nav-link.active { color: var(--accent-violet); background: var(--accent-violet-soft); }
+        main { max-width: 1400px; margin: 0 auto; padding: 100px 2rem 4rem; }
+        .page-header { margin-bottom: 3rem; }
+        .page-badge { display: inline-flex; font-family: 'Geist Mono', monospace; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-violet); background: var(--accent-violet-soft); padding: 0.5rem 1rem; border-radius: 100px; margin-bottom: 1rem; border: 1px solid var(--accent-violet); }
+        .page-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 3rem; font-weight: 400; line-height: 1.2; margin-bottom: 1rem; }
+        .page-subtitle { font-size: 1.125rem; color: var(--text-secondary); max-width: 700px; }
+        .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; margin-top: 3rem; }
+        .section-number { font-family: 'Geist Mono', monospace; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); background: var(--bg-elevated); padding: 0.5rem 0.75rem; border-radius: 6px; }
+        .section-title { font-size: 1.5rem; font-weight: 600; }
+        .competitors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+        @media (max-width: 1024px) { .competitors-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .competitors-grid { grid-template-columns: 1fr; } }
+        .competitor-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; transition: all 0.3s; }
+        .competitor-card:hover { border-color: var(--accent-violet); transform: translateY(-2px); }
+        .competitor-card.emergent { border-color: var(--accent-crimson); background: linear-gradient(180deg, var(--accent-crimson-soft) 0%, var(--bg-card) 30%); }
+        .competitor-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+        .competitor-name { font-size: 1.25rem; font-weight: 600; }
+        .competitor-badge { font-family: 'Geist Mono', monospace; font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.3rem 0.5rem; border-radius: 4px; }
+        .competitor-badge.leader { color: var(--accent-emerald); background: var(--accent-emerald-soft); }
+        .competitor-badge.target { color: var(--accent-crimson); background: var(--accent-crimson-soft); }
+        .competitor-badge.giant { color: var(--accent-blue); background: var(--accent-blue-soft); }
+        .competitor-stats { display: flex; flex-direction: column; gap: 0.75rem; }
+        .competitor-stat { display: flex; justify-content: space-between; align-items: center; }
+        .competitor-stat-label { font-size: 0.8rem; color: var(--text-muted); }
+        .competitor-stat-value { font-family: 'Geist Mono', monospace; font-size: 0.85rem; font-weight: 500; }
+        .competitor-stat-value.highlight { color: var(--accent-violet); }
+        .competitor-stat-value.warning { color: var(--accent-crimson); }
+        .competitor-moat { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+        .competitor-moat-label { font-family: 'Geist Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .competitor-moat-text { font-size: 0.85rem; color: var(--text-secondary); }
+        .timeline-container { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-bottom: 3rem; }
+        .timeline-header { margin-bottom: 2rem; }
+        .timeline-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .timeline-subtitle { font-size: 0.9rem; color: var(--text-secondary); }
+        .timeline { position: relative; padding-left: 2rem; }
+        .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--border); }
+        .timeline-item { position: relative; padding-bottom: 2rem; }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-item::before { content: ''; position: absolute; left: -2rem; top: 0.5rem; width: 10px; height: 10px; background: var(--accent-violet); border-radius: 50%; transform: translateX(-4px); }
+        .timeline-item.warning::before { background: var(--accent-crimson); }
+        .timeline-date { font-family: 'Geist Mono', monospace; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+        .timeline-event { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.25rem; }
+        .timeline-desc { font-size: 0.85rem; color: var(--text-secondary); }
+        .forces-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+        @media (max-width: 768px) { .forces-grid { grid-template-columns: 1fr; } }
+        .force-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; }
+        .force-card:hover { border-color: var(--accent-violet); }
+        .force-icon { width: 48px; height: 48px; background: var(--accent-violet-soft); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1rem; }
+        .force-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .force-desc { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; }
+        .force-impact { background: var(--bg-elevated); border-radius: 8px; padding: 1rem; }
+        .force-impact-label { font-family: 'Geist Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-crimson); margin-bottom: 0.5rem; }
+        .force-impact-text { font-size: 0.85rem; color: var(--text-primary); }
+        .risk-calc { background: linear-gradient(135deg, var(--accent-crimson-soft) 0%, var(--bg-card) 50%); border: 1px solid var(--accent-crimson); border-radius: 20px; padding: 2.5rem; margin-bottom: 3rem; }
+        .risk-calc-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+        .risk-calc-icon { width: 56px; height: 56px; background: var(--accent-crimson); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; }
+        .risk-calc-title { font-size: 1.5rem; font-weight: 600; }
+        .risk-calc-subtitle { font-size: 0.9rem; color: var(--text-secondary); }
+        .risk-flow { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .risk-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; min-width: 140px; }
+        .risk-box-label { font-family: 'Geist Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .risk-box-value { font-family: 'Geist Mono', monospace; font-size: 1.5rem; font-weight: 600; }
+        .risk-box-value.entry { color: var(--accent-emerald); }
+        .risk-box-value.exit { color: var(--accent-crimson); }
+        .risk-arrow { font-size: 1.5rem; color: var(--text-muted); }
+        .risk-result { background: var(--bg-elevated); border-radius: 12px; padding: 1.5rem; text-align: center; }
+        .risk-result-label { font-family: 'Geist Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-crimson); margin-bottom: 0.5rem; }
+        .risk-result-value { font-family: 'Geist Mono', monospace; font-size: 2rem; font-weight: 600; color: var(--accent-crimson); }
+        .risk-result-note { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; }
+        .capital-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-bottom: 3rem; }
+        .capital-stat { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+        .capital-number { font-family: 'Geist Mono', monospace; font-size: 3rem; font-weight: 600; color: var(--accent-violet); }
+        .capital-label { font-size: 1.25rem; color: var(--text-secondary); }
+        .capital-desc { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; }
+        .capital-desc strong { color: var(--text-primary); }
+        .parallel-box { background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--accent-amber); border-radius: 12px; padding: 2rem; margin-bottom: 3rem; }
+        .parallel-label { font-family: 'Geist Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-amber); margin-bottom: 0.75rem; }
+        .parallel-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.5rem; margin-bottom: 1rem; }
+        .parallel-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; }
+        .parallel-text em { color: var(--text-primary); font-style: normal; font-weight: 500; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid var(--border); margin-top: 3rem; }
+        .page-nav-link { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--text-secondary); font-size: 0.9rem; padding: 1rem 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; transition: all 0.2s; }
+        .page-nav-link:hover { border-color: var(--accent-violet); color: var(--text-primary); }
+        .page-nav-text { display: flex; flex-direction: column; }
+        .page-nav-label { font-family: 'Geist Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+        .page-nav-title { font-weight: 500; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <span class="nav-brand-logo">Khosla Ventures</span>
+                <div class="nav-brand-divider"></div>
+                <span class="nav-brand-title">Emergent Confirmatory Diligence</span>
+            </div>
+            <div class="nav-links">
+                <a href="page1-verdict.html" class="nav-link">Verdict</a>
+                <a href="page2-validation.html" class="nav-link">Validation</a>
+                <a href="page3-market.html" class="nav-link active">Market</a>
+                <a href="page4-product.html" class="nav-link">Product</a>
+                <a href="page5-evidence.html" class="nav-link">Evidence</a>
+                <a href="page6-framework.html" class="nav-link">Framework</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <div class="page-header">
+            <div class="page-badge">Page 3 of 6</div>
+            <h1 class="page-title">Market Reality</h1>
+            <p class="page-subtitle">Competitive landscape, market timing, and structural forces that determine Emergent's probability of success.</p>
+        </div>
+        <div class="section-header"><span class="section-number">01</span><h2 class="section-title">Competitive Landscape</h2></div>
+        <div class="competitors-grid">
+            <div class="competitor-card">
+                <div class="competitor-header"><span class="competitor-name">Cursor</span><span class="competitor-badge leader">Market Leader</span></div>
+                <div class="competitor-stats">
+                    <div class="competitor-stat"><span class="competitor-stat-label">Valuation</span><span class="competitor-stat-value highlight">$29B</span></div>
+                    <div class="competitor-stat"><span class="competitor-stat-label">Users</span><span class="competitor-stat-value">7M+</span></div>
+                    <div class="competitor-stat"><span class="competitor-stat-label">ARR</span><span class="competitor-stat-value">$300M+</span></div>
+                    <div class="competitor-stat"><span class="competitor-stat-label">GitHub Stars</span><span class="competitor-stat-value">12K+</span></div>
+                </div>
+                <div class="competitor-moat"><div class="competitor-moat-label">Moat</div><div class="competitor-moat-text">VS Code fork, IDE-native, developer trust, established workflow</div></div>
+            </div>
+            <div class="competitor-card">
+                <div class="competitor-header"><span class="competitor-name">Replit</span><span class="competitor-badge leader">Established</span></div>
+                <div class="competitor-stats">
+                    <div class="competitor-stat"><span class="competitor-stat-label">Valuation</span><span class="competitor-stat-value highlight">$3B</span></div>
+                    <div class="competitor-stat"><span class="competitor-stat-label">Users</span><span class="competitor-stat-value">25M+</span></div>
+                    <div class="competitor-stat"><span class="competitor-stat-label">Funding</span><span class="competitor-stat-value">$200M+</span></div>
+                    <div class="competitor-stat"><span class="competitor-stat-label">Founded</span><span class="competitor-stat-value">2016</span></div>
+                </div>
+                <div class="competitor-moat"><div class="competitor-moat-label">Moat</div><div class="competitor-moat-text">Education market, instant environment, 8 years brand equity</div></div>
+            </div>
+            <div class="competitor-card">
+                <div class="competitor-header"><span class="competitor-name">GitHub Copilot</span><span class="competitor-badge giant">Big Tech</span></div>
+                <div class="competitor-stats">
+                    <div class="competitor-stat"><span class="competitor-stat-label">Users</span><span class="competitor-stat-value">20M+</span></div>
+                    <div class="competitor-stat"><span class="competitor-stat-label">Price</span><span class="competitor-stat-value highlight">FREE tier</span></div>
+                    <div class="competitor-stat"><span class="competitor-stat-label">Parent</span><span class="competitor-stat-value">Microsoft</span></div>
+                    <div class="competitor-stat"><span class="competitor-stat-label">Distribution</span><span class="competitor-stat-value">100M devs</span></div>
+                </div>
+                <div class="competitor-moat"><div class="competitor-moat-label">Moat</div><div class="competitor-moat-text">GitHub integration, VS Code default, infinite capital, price war</div></div>
+            </div>
+            <div class="competitor-card emergent">
+                <div class="competitor-header"><span class="competitor-name">Emergent</span><span class="competitor-badge target">Target</span></div>
+                <div class="competitor-stats">
+                    <div class="competitor-stat"><span class="competitor-stat-label">Valuation</span><span class="competitor-stat-value warning">$???</span></div>
+                    <div class="competitor-stat"><span class="competitor-stat-label">Users</span><span class="competitor-stat-value warning">1M (claimed)</span></div>
+                    <div class="competitor-stat"><span class="competitor-stat-label">ARR</span><span class="competitor-stat-value warning">$25M (claimed)</span></div>
+                    <div class="competitor-stat"><span class="competitor-stat-label">GitHub Stars</span><span class="competitor-stat-value warning">0</span></div>
+                </div>
+                <div class="competitor-moat"><div class="competitor-moat-label">Moat</div><div class="competitor-moat-text">??? — No clear differentiation vs. competitors with 10-100x resources</div></div>
+            </div>
+        </div>
+        <div class="section-header"><span class="section-number">02</span><h2 class="section-title">Market Timing: Late-Cycle Entry</h2></div>
+        <div class="timeline-container">
+            <div class="timeline-header"><h3 class="timeline-title">AI Coding Tool Evolution</h3><p class="timeline-subtitle">Emergent enters at consolidation phase, not formation phase</p></div>
+            <div class="timeline">
+                <div class="timeline-item"><div class="timeline-date">Jun 2021</div><div class="timeline-event">GitHub Copilot launches</div><div class="timeline-desc">First major AI coding assistant — category creation</div></div>
+                <div class="timeline-item"><div class="timeline-date">Mar 2023</div><div class="timeline-event">Cursor raises $20M (a]16z)</div><div class="timeline-desc">IDE-native approach gains traction</div></div>
+                <div class="timeline-item"><div class="timeline-date">Aug 2024</div><div class="timeline-event">Cursor hits $100M ARR</div><div class="timeline-desc">Market leader emerges, consolidation begins</div></div>
+                <div class="timeline-item"><div class="timeline-date">Oct 2024</div><div class="timeline-event">GitHub Copilot goes FREE</div><div class="timeline-desc">Big Tech enters price war — commoditization accelerates</div></div>
+                <div class="timeline-item warning"><div class="timeline-date">Nov 2024</div><div class="timeline-event">Emergent seeks $50M</div><div class="timeline-desc">Late-cycle entry with unvalidated metrics</div></div>
+                <div class="timeline-item"><div class="timeline-date">Dec 2024</div><div class="timeline-event">Cursor valued at $29B</div><div class="timeline-desc">Winner-take-most dynamics solidifying</div></div>
+            </div>
+        </div>
+        <div class="section-header"><span class="section-number">03</span><h2 class="section-title">Four Commoditization Forces</h2></div>
+        <div class="forces-grid">
+            <div class="force-card">
+                <div class="force-icon">🧠</div>
+                <h3 class="force-title">LLM Provider Competition</h3>
+                <p class="force-desc">OpenAI, Anthropic, Google racing to bottom on API pricing. Claude 3.5 Sonnet costs dropped 80% in 6 months.</p>
+                <div class="force-impact"><div class="force-impact-label">Impact on Emergent</div><div class="force-impact-text">No AI moat — any competitor can access same models at same price</div></div>
+            </div>
+            <div class="force-card">
+                <div class="force-icon">🔌</div>
+                <h3 class="force-title">IDE Native Integration</h3>
+                <p class="force-desc">VS Code, JetBrains, Xcode adding AI features directly. No separate tool needed.</p>
+                <div class="force-impact"><div class="force-impact-label">Impact on Emergent</div><div class="force-impact-text">Standalone tools become redundant as IDEs absorb functionality</div></div>
+            </div>
+            <div class="force-card">
+                <div class="force-icon">📖</div>
+                <h3 class="force-title">Open Source Alternatives</h3>
+                <p class="force-desc">Continue.dev, Tabby, Cody offer free alternatives. Open source AI coding tools proliferating.</p>
+                <div class="force-impact"><div class="force-impact-label">Impact on Emergent</div><div class="force-impact-text">Price ceiling compressed — hard to charge premium for commodity</div></div>
+            </div>
+            <div class="force-card">
+                <div class="force-icon">☁️</div>
+                <h3 class="force-title">Platform Disintermediation</h3>
+                <p class="force-desc">AWS, GCP, Azure adding AI coding to cloud consoles. Vertical integration by hyperscalers.</p>
+                <div class="force-impact"><div class="force-impact-label">Impact on Emergent</div><div class="force-impact-text">Enterprise deals blocked by incumbent cloud relationships</div></div>
+            </div>
+        </div>
+        <div class="section-header"><span class="section-number">04</span><h2 class="section-title">Exit Multiple Compression Risk</h2></div>
+        <div class="risk-calc">
+            <div class="risk-calc-header">
+                <div class="risk-calc-icon">📉</div>
+                <div><h3 class="risk-calc-title">The Math Problem</h3><p class="risk-calc-subtitle">Entry multiple vs. likely exit multiple creates structural downside</p></div>
+            </div>
+            <div class="risk-flow">
+                <div class="risk-box"><div class="risk-box-label">Entry Multiple</div><div class="risk-box-value entry">20x ARR</div></div>
+                <div class="risk-arrow">→</div>
+                <div class="risk-box"><div class="risk-box-label">Likely Exit</div><div class="risk-box-value exit">2.6-7x ARR</div></div>
+                <div class="risk-arrow">→</div>
+                <div class="risk-box"><div class="risk-box-label">Compression</div><div class="risk-box-value exit">65-87%</div></div>
+            </div>
+            <div class="risk-result">
+                <div class="risk-result-label">To Break Even at 5x Exit Multiple</div>
+                <div class="risk-result-value">Emergent needs 4x ARR growth ($25M → $100M)</div>
+                <div class="risk-result-note">While competing against Cursor ($300M ARR), Replit ($200M+), and FREE GitHub Copilot</div>
+            </div>
+        </div>
+        <div class="section-header"><span class="section-number">05</span><h2 class="section-title">Capital Concentration Reality</h2></div>
+        <div class="capital-box">
+            <div class="capital-stat"><span class="capital-number">33%</span><span class="capital-label">of all AI VC dollars → just 16 companies</span></div>
+            <p class="capital-desc">AI investment is not evenly distributed. <strong>Winner-take-most dynamics</strong> mean capital concentrates in perceived leaders. Emergent is competing for the remaining 67% against thousands of startups.<br><br>The 16 companies receiving concentrated capital have <strong>10-100x more resources</strong> than Emergent and are further along in product-market fit.</p>
+        </div>
+        <div class="parallel-box">
+            <div class="parallel-label">Historical Pattern Match</div>
+            <h3 class="parallel-title">Lyft vs. Uber: The #2 Trap</h3>
+            <p class="parallel-text">Lyft raised $4.9B, executed well, had strong brand — <em>and still trades at $4B market cap vs. Uber's $150B</em>.<br><br>In winner-take-most markets, being #2 or #3 destroys value regardless of execution quality. The question isn't "can Emergent execute?" — it's <em>"can Emergent become #1 in a market where Cursor is at $29B valuation?"</em><br><br>History suggests the answer is almost certainly no.</p>
+        </div>
+        <div class="page-nav">
+            <a href="page2-validation.html" class="page-nav-link"><div class="page-nav-text"><span class="page-nav-label">Previous</span><span class="page-nav-title">← Validation Failures</span></div></a>
+            <a href="page4-product.html" class="page-nav-link"><div class="page-nav-text"><span class="page-nav-label">Next</span><span class="page-nav-title">Product & Economics →</span></div></a>
+        </div>
+    </main>
+</body>
+</html>

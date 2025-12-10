@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence & Confidence | Emergent Diligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-900: #0a0f1c;
+            --navy-800: #111827;
+            --navy-700: #1e293b;
+            --navy-600: #334155;
+            --slate-400: #94a3b8;
+            --slate-300: #cbd5e1;
+            --white: #ffffff;
+            --blue-500: #3b82f6;
+            --blue-400: #60a5fa;
+            --blue-600: #2563eb;
+            --emerald-500: #10b981;
+            --emerald-400: #34d399;
+            --amber-500: #f59e0b;
+            --amber-400: #fbbf24;
+            --rose-500: #f43f5e;
+            --rose-400: #fb7185;
+            --violet-500: #8b5cf6;
+            --crimson: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--navy-900);
+            color: var(--white);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 15, 28, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 0.75rem 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-brand span {
+            color: var(--blue-400);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .nav-tab {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--slate-400);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-tab:hover {
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-tab.active {
+            color: var(--blue-400);
+            background: rgba(59, 130, 246, 0.15);
+        }
+
+        .countdown {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--amber-400);
+        }
+
+        .countdown-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--amber-400);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        /* Main Content */
+        .main {
+            padding-top: 80px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(139, 92, 246, 0.1) 50%, transparent 100%);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 3rem 2rem;
+        }
+
+        .hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--blue-400);
+            margin-bottom: 1rem;
+        }
+
+        .hero-label::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--blue-400);
+            border-radius: 2px;
+        }
+
+        .hero-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-title span {
+            color: var(--blue-400);
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--slate-300);
+            max-width: 700px;
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 3rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--blue-400);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Source Quality Pyramid */
+        .pyramid-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .pyramid-level {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .pyramid-level-1 {
+            width: 40%;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .pyramid-level-2 {
+            width: 60%;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(245, 158, 11, 0.1) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .pyramid-level-3 {
+            width: 80%;
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.2) 0%, rgba(244, 63, 94, 0.1) 100%);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+
+        .pyramid-tier {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+        }
+
+        .tier-primary {
+            background: rgba(16, 185, 129, 0.3);
+            color: var(--emerald-400);
+        }
+
+        .tier-secondary {
+            background: rgba(245, 158, 11, 0.3);
+            color: var(--amber-400);
+        }
+
+        .tier-inference {
+            background: rgba(244, 63, 94, 0.3);
+            color: var(--rose-400);
+        }
+
+        .pyramid-sources {
+            font-size: 0.875rem;
+            color: var(--slate-300);
+        }
+
+        /* Source Cards Grid */
+        .source-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .source-card {
+            background: var(--navy-800);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .source-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .source-name {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .source-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.625rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .badge-high {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--emerald-400);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-medium {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--amber-400);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .badge-low {
+            background: rgba(244, 63, 94, 0.2);
+            color: var(--rose-400);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+
+        .source-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.75rem;
+            color: var(--slate-400);
+        }
+
+        .source-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .source-findings {
+            list-style: none;
+        }
+
+        .source-finding {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.875rem;
+            color: var(--slate-300);
+        }
+
+        .source-finding:last-child {
+            border-bottom: none;
+        }
+
+        .finding-bullet {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 0.75rem;
+        }
+
+        .bullet-high { background: var(--emerald-500); }
+        .bullet-medium { background: var(--amber-500); }
+        .bullet-low { background: var(--rose-500); }
+
+        /* Confidence Matrix */
+        .confidence-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        .confidence-table th,
+        .confidence-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .confidence-table th {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate-400);
+            background: var(--navy-800);
+        }
+
+        .confidence-table td {
+            font-size: 0.875rem;
+        }
+
+        .finding-cell {
+            max-width: 300px;
+        }
+
+        .finding-title {
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.25rem;
+        }
+
+        .finding-detail {
+            color: var(--slate-400);
+            font-size: 0.8125rem;
+        }
+
+        .evidence-cell {
+            color: var(--slate-300);
+        }
+
+        .confidence-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .confidence-bar {
+            width: 60px;
+            height: 6px;
+            background: var(--navy-700);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .fill-high {
+            width: 100%;
+            background: var(--emerald-500);
+        }
+
+        .fill-medium {
+            width: 66%;
+            background: var(--amber-500);
+        }
+
+        .fill-low {
+            width: 33%;
+            background: var(--rose-500);
+        }
+
+        /* Inference Chains */
+        .inference-chain {
+            background: var(--navy-800);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chain-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chain-number {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--blue-400);
+        }
+
+        .chain-title {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .chain-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .chain-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .step-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 24px;
+            padding-top: 0.25rem;
+        }
+
+        .step-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .dot-observed { background: var(--emerald-500); }
+        .dot-inferred { background: var(--blue-400); }
+        .dot-conclusion { background: var(--violet-500); }
+
+        .step-line {
+            width: 2px;
+            flex-grow: 1;
+            min-height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .step-content {
+            flex: 1;
+            padding-bottom: 1rem;
+        }
+
+        .step-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.625rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.25rem;
+        }
+
+        .label-observed { color: var(--emerald-400); }
+        .label-inferred { color: var(--blue-400); }
+        .label-conclusion { color: var(--violet-400); }
+
+        .step-text {
+            font-size: 0.875rem;
+            color: var(--slate-300);
+        }
+
+        /* Knowledge Gaps */
+        .gaps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gap-card {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.1) 0%, transparent 100%);
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .gap-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(244, 63, 94, 0.2);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .gap-title {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gap-description {
+            font-size: 0.875rem;
+            color: var(--slate-400);
+            margin-bottom: 1rem;
+        }
+
+        .gap-impact {
+            font-size: 0.8125rem;
+            color: var(--rose-400);
+            font-style: italic;
+        }
+
+        /* Validation Requirements */
+        .validation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .validation-item {
+            background: var(--navy-800);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 8px;
+            padding: 1.25rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .validation-check {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 6px;
+            flex-shrink: 0;
+            color: var(--emerald-400);
+            font-size: 0.75rem;
+        }
+
+        .validation-content {
+            flex: 1;
+        }
+
+        .validation-title {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .validation-detail {
+            font-size: 0.8125rem;
+            color: var(--slate-400);
+        }
+
+        /* Counter Arguments */
+        .counter-card {
+            background: var(--navy-800);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .counter-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .counter-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(139, 92, 246, 0.2);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .counter-title {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .counter-argument {
+            font-size: 0.9375rem;
+            color: var(--slate-300);
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            border-left: 2px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .counter-rebuttal {
+            background: rgba(244, 63, 94, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .rebuttal-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.625rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--rose-400);
+            margin-bottom: 0.5rem;
+        }
+
+        .rebuttal-text {
+            font-size: 0.875rem;
+            color: var(--slate-300);
+        }
+
+        /* Evidence Summary Box */
+        .evidence-summary {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .summary-title {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .summary-title::before {
+            content: '⚖️';
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stat-value.high { color: var(--emerald-400); }
+        .stat-value.medium { color: var(--amber-400); }
+        .stat-value.low { color: var(--rose-400); }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--slate-400);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .summary-conclusion {
+            font-size: 1rem;
+            color: var(--slate-300);
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .summary-conclusion strong {
+            color: var(--white);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .nav-tabs {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 1.75rem;
+            }
+
+            .pyramid-level-1 { width: 70%; }
+            .pyramid-level-2 { width: 85%; }
+            .pyramid-level-3 { width: 100%; }
+
+            .source-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .confidence-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .summary-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="nav-brand">
+                EMERGENT <span>DILIGENCE</span>
+            </div>
+            <div class="nav-tabs">
+                <a href="page1-verdict.html" class="nav-tab">Verdict</a>
+                <a href="page2-validation.html" class="nav-tab">Validation</a>
+                <a href="page3-market.html" class="nav-tab">Market</a>
+                <a href="page4-product.html" class="nav-tab">Product</a>
+                <a href="page5-evidence.html" class="nav-tab active">Evidence</a>
+                <a href="page6-framework.html" class="nav-tab">Framework</a>
+            </div>
+            <div class="countdown">
+                <div class="countdown-dot"></div>
+                5 DAYS TO DECISION
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-label">Page 5 of 6 — Evidence Assessment</div>
+                <h1 class="hero-title">Evidence & <span>Confidence</span></h1>
+                <p class="hero-subtitle">Rigorous examination of data quality, inference chains, knowledge gaps, and alternative interpretations. Every claim weighted by evidence strength.</p>
+            </div>
+        </section>
+
+        <!-- Source Quality Hierarchy -->
+        <section class="section">
+            <div class="section-inner">
+                <div class="section-header">
+                    <div class="section-label">Source Classification</div>
+                    <h2 class="section-title">Evidence Quality Hierarchy</h2>
+                </div>
+
+                <div class="pyramid-container">
+                    <div class="pyramid-level pyramid-level-1">
+                        <span class="pyramid-tier tier-primary">PRIMARY</span>
+                        <span class="pyramid-sources">Trustpilot Reviews • Reddit Discussions • GitHub Stars • App Store Data</span>
+                    </div>
+                    <div class="pyramid-level pyramid-level-2">
+                        <span class="pyramid-tier tier-secondary">SECONDARY</span>
+                        <span class="pyramid-sources">Press Releases • Company Blog • LinkedIn Data • Industry Reports • Competitor Benchmarks</span>
+                    </div>
+                    <div class="pyramid-level pyramid-level-3">
+                        <span class="pyramid-tier tier-inference">INFERENCE</span>
+                        <span class="pyramid-sources">Pattern Matching • Historical Parallels • Unit Economics Models • Behavioral Analysis</span>
+                    </div>
+                </div>
+
+                <div class="source-grid">
+                    <!-- Trustpilot -->
+                    <div class="source-card">
+                        <div class="source-card-header">
+                            <span class="source-name">Trustpilot Reviews</span>
+                            <span class="source-badge badge-high">HIGH CONFIDENCE</span>
+                        </div>
+                        <div class="source-meta">
+                            <span class="source-meta-item">📊 91 reviews</span>
+                            <span class="source-meta-item">📅 Jan-Dec 2025</span>
+                            <span class="source-meta-item">✓ Verified purchases</span>
+                        </div>
+                        <ul class="source-findings">
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                3.0/5 aggregate rating with bimodal distribution
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                22% 1-star reviews cite agent failures, credit issues
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                Specific technical complaints: "Error Waking Up Agent"
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                Credit trap pattern documented across multiple reviews
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- GitHub -->
+                    <div class="source-card">
+                        <div class="source-card-header">
+                            <span class="source-name">GitHub Presence</span>
+                            <span class="source-badge badge-high">HIGH CONFIDENCE</span>
+                        </div>
+                        <div class="source-meta">
+                            <span class="source-meta-item">⭐ 0 stars</span>
+                            <span class="source-meta-item">📅 Dec 2025</span>
+                            <span class="source-meta-item">✓ Direct observation</span>
+                        </div>
+                        <ul class="source-findings">
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                Zero public repositories with meaningful stars
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                No CLI tools, SDKs, or open-source contributions
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                Competitors: Cursor 12K+, Replit 50K+, v0 8K+
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                Zero Stack Overflow questions tagged "emergent"
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Reddit -->
+                    <div class="source-card">
+                        <div class="source-card-header">
+                            <span class="source-name">Reddit Discussion</span>
+                            <span class="source-badge badge-high">HIGH CONFIDENCE</span>
+                        </div>
+                        <div class="source-meta">
+                            <span class="source-meta-item">💬 r/programming, r/webdev</span>
+                            <span class="source-meta-item">📅 2025</span>
+                            <span class="source-meta-item">✓ Organic community</span>
+                        </div>
+                        <ul class="source-findings">
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                Minimal organic discussion compared to competitors
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                No "Emergent vs X" comparison threads
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-medium"></span>
+                                Some promotional posts without engagement
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                Cursor, Replit dominate vibe coding discussions
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Company Claims -->
+                    <div class="source-card">
+                        <div class="source-card-header">
+                            <span class="source-name">Company Claims</span>
+                            <span class="source-badge badge-medium">MEDIUM CONFIDENCE</span>
+                        </div>
+                        <div class="source-meta">
+                            <span class="source-meta-item">📄 Deck, website</span>
+                            <span class="source-meta-item">📅 Q4 2025</span>
+                            <span class="source-meta-item">⚠️ Self-reported</span>
+                        </div>
+                        <ul class="source-findings">
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-medium"></span>
+                                1M users claimed — no independent verification
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-medium"></span>
+                                $25M ARR claimed — no audit, no cohort data
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-medium"></span>
+                                1.5M apps built — definition unclear
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-low"></span>
+                                Enterprise logos absent from website
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Legal/Compliance -->
+                    <div class="source-card">
+                        <div class="source-card-header">
+                            <span class="source-name">Legal & Compliance</span>
+                            <span class="source-badge badge-high">HIGH CONFIDENCE</span>
+                        </div>
+                        <div class="source-meta">
+                            <span class="source-meta-item">🔍 Direct verification</span>
+                            <span class="source-meta-item">📅 Dec 2025</span>
+                            <span class="source-meta-item">✓ Objective check</span>
+                        </div>
+                        <ul class="source-findings">
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                /terms and /privacy return 404 errors
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                No SOC 2 or ISO 27001 badges displayed
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                No bug bounty or security contact listed
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                Legal entity structure not publicly disclosed
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Operational -->
+                    <div class="source-card">
+                        <div class="source-card-header">
+                            <span class="source-name">Operational Evidence</span>
+                            <span class="source-badge badge-high">HIGH CONFIDENCE</span>
+                        </div>
+                        <div class="source-meta">
+                            <span class="source-meta-item">👥 LinkedIn</span>
+                            <span class="source-meta-item">📅 Dec 2025</span>
+                            <span class="source-meta-item">✓ Public data</span>
+                        </div>
+                        <ul class="source-findings">
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                14 engineers for 1M claimed users (71K:1 ratio)
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                0 dedicated SRE or DevOps roles visible
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-high"></span>
+                                No public status page or incident history
+                            </li>
+                            <li class="source-finding">
+                                <span class="finding-bullet bullet-medium"></span>
+                                No VP Engineering or CTO listed on LinkedIn
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Confidence Matrix -->
+        <section class="section">
+            <div class="section-inner">
+                <div class="section-header">
+                    <div class="section-label">Claim Assessment</div>
+                    <h2 class="section-title">Confidence Matrix</h2>
+                </div>
+
+                <table class="confidence-table">
+                    <thead>
+                        <tr>
+                            <th>Finding</th>
+                            <th>Evidence Base</th>
+                            <th>Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="finding-cell">
+                                <div class="finding-title">Ghost Community</div>
+                                <div class="finding-detail">0 GitHub stars, 0 Stack Overflow questions</div>
+                            </td>
+                            <td class="evidence-cell">Direct observation of GitHub, Stack Overflow, Reddit</td>
+                            <td>
+                                <div class="confidence-indicator">
+                                    <div class="confidence-bar"><div class="confidence-fill fill-high"></div></div>
+                                    <span style="color: var(--emerald-400)">HIGH</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="finding-cell">
+                                <div class="finding-title">Corporate Opacity</div>
+                                <div class="finding-detail">No legal entity, no ToS, no compliance</div>
+                            </td>
+                            <td class="evidence-cell">404 on /terms, /privacy; no SOC 2 badge</td>
+                            <td>
+                                <div class="confidence-indicator">
+                                    <div class="confidence-bar"><div class="confidence-fill fill-high"></div></div>
+                                    <span style="color: var(--emerald-400)">HIGH</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="finding-cell">
+                                <div class="finding-title">Technical Reliability Issues</div>
+                                <div class="finding-detail">Agent crashes, data loss reported</div>
+                            </td>
+                            <td class="evidence-cell">Trustpilot 3.0/5, specific failure patterns</td>
+                            <td>
+                                <div class="confidence-indicator">
+                                    <div class="confidence-bar"><div class="confidence-fill fill-high"></div></div>
+                                    <span style="color: var(--emerald-400)">HIGH</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="finding-cell">
+                                <div class="finding-title">Credit Trap Economics</div>
+                                <div class="finding-detail">Users burn credits on errors, forced upgrades</div>
+                            </td>
+                            <td class="evidence-cell">Multiple Trustpilot reviews with same pattern</td>
+                            <td>
+                                <div class="confidence-indicator">
+                                    <div class="confidence-bar"><div class="confidence-fill fill-high"></div></div>
+                                    <span style="color: var(--emerald-400)">HIGH</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="finding-cell">
+                                <div class="finding-title">Users ≠ Developers</div>
+                                <div class="finding-detail">1M users may be non-technical, not enterprise</div>
+                            </td>
+                            <td class="evidence-cell">Community absence, no enterprise logos, marketing focus</td>
+                            <td>
+                                <div class="confidence-indicator">
+                                    <div class="confidence-bar"><div class="confidence-fill fill-medium"></div></div>
+                                    <span style="color: var(--amber-400)">MEDIUM</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="finding-cell">
+                                <div class="finding-title">High Churn</div>
+                                <div class="finding-detail">Users sign up but don't return</div>
+                            </td>
+                            <td class="evidence-cell">Inferred from community absence + complaint patterns</td>
+                            <td>
+                                <div class="confidence-indicator">
+                                    <div class="confidence-bar"><div class="confidence-fill fill-medium"></div></div>
+                                    <span style="color: var(--amber-400)">MEDIUM</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="finding-cell">
+                                <div class="finding-title">Negative Unit Economics</div>
+                                <div class="finding-detail">Losing money on power users</div>
+                            </td>
+                            <td class="evidence-cell">Industry data (Cursor losses) + inference</td>
+                            <td>
+                                <div class="confidence-indicator">
+                                    <div class="confidence-bar"><div class="confidence-fill fill-medium"></div></div>
+                                    <span style="color: var(--amber-400)">MEDIUM</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="finding-cell">
+                                <div class="finding-title">ARR Inflated</div>
+                                <div class="finding-detail">$25M may include non-recurring, one-time purchases</div>
+                            </td>
+                            <td class="evidence-cell">No cohort data, credit-based model uncertainty</td>
+                            <td>
+                                <div class="confidence-indicator">
+                                    <div class="confidence-bar"><div class="confidence-fill fill-low"></div></div>
+                                    <span style="color: var(--rose-400)">LOW</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Inference Chains -->
+        <section class="section">
+            <div class="section-inner">
+                <div class="section-header">
+                    <div class="section-label">Logical Analysis</div>
+                    <h2 class="section-title">Inference Chains</h2>
+                </div>
+
+                <!-- Chain 1 -->
+                <div class="inference-chain">
+                    <div class="chain-header">
+                        <div class="chain-number">1</div>
+                        <div class="chain-title">Community Absence → User Quality Concern</div>
+                    </div>
+                    <div class="chain-flow">
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-observed"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-observed">Observed</div>
+                                <div class="step-text">0 GitHub stars, 0 Stack Overflow questions, minimal Reddit discussion</div>
+                            </div>
+                        </div>
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-observed"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-observed">Observed</div>
+                                <div class="step-text">Competitors with similar user counts have 10,000+ stars (Cursor 12K, Replit 50K)</div>
+                            </div>
+                        </div>
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-inferred"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-inferred">Inferred</div>
+                                <div class="step-text">Developer communities form organically around tools they use daily; absence suggests users aren't developers or aren't returning</div>
+                            </div>
+                        </div>
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-conclusion"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-conclusion">Conclusion</div>
+                                <div class="step-text">Either: (A) Users are non-technical and won't form community, (B) Users try once and churn, (C) Product not integrated into workflows, or (D) User counts inflated</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chain 2 -->
+                <div class="inference-chain">
+                    <div class="chain-header">
+                        <div class="chain-number">2</div>
+                        <div class="chain-title">Complaint Patterns → Systemic Issues</div>
+                    </div>
+                    <div class="chain-flow">
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-observed"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-observed">Observed</div>
+                                <div class="step-text">Multiple independent Trustpilot reviews cite same failure: "Error Waking Up Agent"</div>
+                            </div>
+                        </div>
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-observed"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-observed">Observed</div>
+                                <div class="step-text">14 engineers supporting 1M users = 71K users per engineer (vs. 5-10K industry norm)</div>
+                            </div>
+                        </div>
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-observed"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-observed">Observed</div>
+                                <div class="step-text">No public status page, no incident history, no SRE roles on LinkedIn</div>
+                            </div>
+                        </div>
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-inferred"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-inferred">Inferred</div>
+                                <div class="step-text">Understaffed engineering + no observability infrastructure = systemic reliability issues, not isolated bugs</div>
+                            </div>
+                        </div>
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-conclusion"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-conclusion">Conclusion</div>
+                                <div class="step-text">Technical failures reflect organizational capacity constraints that will worsen with scale, not improve</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chain 3 -->
+                <div class="inference-chain">
+                    <div class="chain-header">
+                        <div class="chain-number">3</div>
+                        <div class="chain-title">Credit Model → Unsustainable Revenue</div>
+                    </div>
+                    <div class="chain-flow">
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-observed"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-observed">Observed</div>
+                                <div class="step-text">Trustpilot complaints about credits "evaporating on trivial actions" and during error states</div>
+                            </div>
+                        </div>
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-observed"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-observed">Observed</div>
+                                <div class="step-text">Industry benchmark: Cursor losing $375/user/month on power users</div>
+                            </div>
+                        </div>
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-inferred"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-inferred">Inferred</div>
+                                <div class="step-text">Credit-based model must either: (A) restrict usage (→ user frustration), or (B) absorb losses (→ negative margins)</div>
+                            </div>
+                        </div>
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-inferred"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-inferred">Inferred</div>
+                                <div class="step-text">Complaints suggest (A): users hit credit limits during bugs, creating negative experience</div>
+                            </div>
+                        </div>
+                        <div class="chain-step">
+                            <div class="step-connector">
+                                <div class="step-dot dot-conclusion"></div>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-label label-conclusion">Conclusion</div>
+                                <div class="step-text">Revenue model creates structural tension: maximizing revenue per user damages user experience, while great UX likely means negative unit economics</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Knowledge Gaps -->
+        <section class="section">
+            <div class="section-inner">
+                <div class="section-header">
+                    <div class="section-label">Epistemic Humility</div>
+                    <h2 class="section-title">What We Don't Know</h2>
+                </div>
+
+                <div class="gaps-grid">
+                    <div class="gap-card">
+                        <div class="gap-icon">📉</div>
+                        <div class="gap-title">Actual Retention Metrics</div>
+                        <div class="gap-description">No cohort analysis, DAU/MAU ratios, or churn rates provided. All retention inferences based on community proxy signals.</div>
+                        <div class="gap-impact">Impact: Could be better OR worse than community signals suggest</div>
+                    </div>
+
+                    <div class="gap-card">
+                        <div class="gap-icon">💰</div>
+                        <div class="gap-title">True ARR Composition</div>
+                        <div class="gap-description">$25M may include one-time credit purchases, enterprise pilots, or refundable commitments. No breakdown by customer segment.</div>
+                        <div class="gap-impact">Impact: Recurring revenue could be fraction of headline number</div>
+                    </div>
+
+                    <div class="gap-card">
+                        <div class="gap-icon">🏢</div>
+                        <div class="gap-title">Enterprise Pipeline</div>
+                        <div class="gap-description">No visibility into enterprise contracts in negotiation, pilot programs, or Fortune 500 interest despite claims.</div>
+                        <div class="gap-impact">Impact: Could validate or invalidate enterprise thesis</div>
+                    </div>
+
+                    <div class="gap-card">
+                        <div class="gap-icon">⚙️</div>
+                        <div class="gap-title">Technical Architecture</div>
+                        <div class="gap-description">Unknown: system uptime history, error rates, latency metrics, scalability limits, technical debt burden.</div>
+                        <div class="gap-impact">Impact: Could reveal either ticking time bomb or solid foundation</div>
+                    </div>
+
+                    <div class="gap-card">
+                        <div class="gap-icon">👥</div>
+                        <div class="gap-title">Team Capabilities</div>
+                        <div class="gap-description">14 engineers visible on LinkedIn, but unknown: seniority distribution, tenure, domain expertise, previous scale experience.</div>
+                        <div class="gap-impact">Impact: Senior team could overcome current gaps; junior team indicates deeper problem</div>
+                    </div>
+
+                    <div class="gap-card">
+                        <div class="gap-icon">🔮</div>
+                        <div class="gap-title">Product Roadmap</div>
+                        <div class="gap-description">Unknown: enterprise features in development, compliance timeline, reliability improvements planned.</div>
+                        <div class="gap-impact">Impact: Could already be addressing observed deficiencies</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Validation Requirements -->
+        <section class="section">
+            <div class="section-inner">
+                <div class="section-header">
+                    <div class="section-label">Investment Prerequisites</div>
+                    <h2 class="section-title">What Would Need to Be True</h2>
+                </div>
+
+                <div class="validation-grid">
+                    <div class="validation-item">
+                        <div class="validation-check">✓</div>
+                        <div class="validation-content">
+                            <div class="validation-title">Community Will Form Later</div>
+                            <div class="validation-detail">Believe that developer community follows commercial success, not precedes it (unprecedented pattern)</div>
+                        </div>
+                    </div>
+
+                    <div class="validation-item">
+                        <div class="validation-check">✓</div>
+                        <div class="validation-content">
+                            <div class="validation-title">Non-Developer Market Valid</div>
+                            <div class="validation-detail">Believe that non-technical users represent sustainable, growing market with enterprise potential</div>
+                        </div>
+                    </div>
+
+                    <div class="validation-item">
+                        <div class="validation-check">✓</div>
+                        <div class="validation-content">
+                            <div class="validation-title">Reliability Fixable Quickly</div>
+                            <div class="validation-detail">Believe that "Error Waking Up Agent" and similar issues can be resolved in 3-6 months with funding</div>
+                        </div>
+                    </div>
+
+                    <div class="validation-item">
+                        <div class="validation-check">✓</div>
+                        <div class="validation-content">
+                            <div class="validation-title">Legal Structure Exists</div>
+                            <div class="validation-detail">Accept that missing /terms and /privacy are website bugs, not compliance gaps</div>
+                        </div>
+                    </div>
+
+                    <div class="validation-item">
+                        <div class="validation-check">✓</div>
+                        <div class="validation-content">
+                            <div class="validation-title">Unit Economics Solvable</div>
+                            <div class="validation-detail">Believe that 10x efficiency improvement in LLM costs achievable before capital exhaustion</div>
+                        </div>
+                    </div>
+
+                    <div class="validation-item">
+                        <div class="validation-check">✓</div>
+                        <div class="validation-content">
+                            <div class="validation-title">Market Timing Favorable</div>
+                            <div class="validation-detail">Believe that category consolidation not yet occurred and late entry can still win</div>
+                        </div>
+                    </div>
+
+                    <div class="validation-item">
+                        <div class="validation-check">✓</div>
+                        <div class="validation-content">
+                            <div class="validation-title">Free Copilot Non-Threatening</div>
+                            <div class="validation-detail">Believe that GitHub Copilot FREE tier (Dec 2025) won't collapse bottom of market</div>
+                        </div>
+                    </div>
+
+                    <div class="validation-item">
+                        <div class="validation-check">✓</div>
+                        <div class="validation-content">
+                            <div class="validation-title">Team Can Scale</div>
+                            <div class="validation-detail">Believe that 14 engineers can be expanded 5-10x while maintaining velocity and culture</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Counter Arguments -->
+        <section class="section">
+            <div class="section-inner">
+                <div class="section-header">
+                    <div class="section-label">Steel Man</div>
+                    <h2 class="section-title">Why This Analysis Might Be Wrong</h2>
+                </div>
+
+                <!-- Counter 1 -->
+                <div class="counter-card">
+                    <div class="counter-header">
+                        <div class="counter-icon">🎯</div>
+                        <div class="counter-title">The "Different Market" Argument</div>
+                    </div>
+                    <div class="counter-argument">
+                        "Emergent isn't competing for developers — it's creating a new market of non-technical builders. GitHub stars don't matter because those users don't use GitHub. The community will form on different platforms (TikTok, YouTube, Discord) that we're not measuring."
+                    </div>
+                    <div class="counter-rebuttal">
+                        <div class="rebuttal-label">Our Response</div>
+                        <div class="rebuttal-text">Possible, but non-technical market has historically been smaller, lower LTV, and higher churn (see: Wix, Squarespace vs. Shopify). Also: no evidence of community anywhere, including YouTube/TikTok tutorials. If this were working, someone would be teaching it.</div>
+                    </div>
+                </div>
+
+                <!-- Counter 2 -->
+                <div class="counter-card">
+                    <div class="counter-header">
+                        <div class="counter-icon">🚀</div>
+                        <div class="counter-title">The "Early Stage Chaos" Argument</div>
+                    </div>
+                    <div class="counter-argument">
+                        "Every hyper-growth startup looks like this at Series B. Trustpilot complaints are the cost of speed. Legal documentation will come with the funding. The 14-engineer team is executing — that's what matters. Stripe had worse reviews at this stage."
+                    </div>
+                    <div class="counter-rebuttal">
+                        <div class="rebuttal-label">Our Response</div>
+                        <div class="rebuttal-text">Partially valid — early chaos is normal. But Stripe had developer love (measured in GitHub, HN discussions, word-of-mouth). The concern isn't that things are messy; it's that there's no signal of product-market fit anywhere except self-reported metrics.</div>
+                    </div>
+                </div>
+
+                <!-- Counter 3 -->
+                <div class="counter-card">
+                    <div class="counter-header">
+                        <div class="counter-icon">📈</div>
+                        <div class="counter-title">The "Metrics Don't Lie" Argument</div>
+                    </div>
+                    <div class="counter-argument">
+                        "1M users and $25M ARR in 12 months is objectively impressive regardless of GitHub stars. The company is growing 40% month-over-month. You're looking at lagging indicators (community) when you should look at leading indicators (growth)."
+                    </div>
+                    <div class="counter-rebuttal">
+                        <div class="rebuttal-label">Our Response</div>
+                        <div class="rebuttal-text">Growth without retention is a leaky bucket. We can't verify the metrics independently. And notably: the company refused (or failed) to provide retention data, cohort analysis, or enterprise customer references. What are they hiding?</div>
+                    </div>
+                </div>
+
+                <!-- Counter 4 -->
+                <div class="counter-card">
+                    <div class="counter-header">
+                        <div class="counter-icon">💡</div>
+                        <div class="counter-title">The "Capital Solves Everything" Argument</div>
+                    </div>
+                    <div class="counter-argument">
+                        "With $50M, they can hire VP Engineering, build compliance, fix reliability, and scale the team. Every problem identified is a resource problem, not a fundamental flaw. Give them the capital and watch them execute."
+                    </div>
+                    <div class="counter-rebuttal">
+                        <div class="rebuttal-label">Our Response</div>
+                        <div class="rebuttal-text">This is exactly why we recommend tranched investment tied to milestones. If capital solves everything, they should happily accept conditional funding. Rejection of conditions would reveal whether problems are resource-constrained or fundamental.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Evidence Summary -->
+        <section class="section" style="border-bottom: none;">
+            <div class="section-inner">
+                <div class="evidence-summary">
+                    <h3 class="summary-title">Evidence Assessment Summary</h3>
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <div class="stat-value high">4</div>
+                            <div class="stat-label">High Confidence Findings</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value medium">3</div>
+                            <div class="stat-label">Medium Confidence</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value low">1</div>
+                            <div class="stat-label">Low Confidence</div>
+                        </div>
+                    </div>
+                    <p class="summary-conclusion">
+                        <strong>Core findings (Ghost Community, Corporate Opacity, Technical Failures) are HIGH confidence</strong> based on direct, verifiable observation. Inferences about retention and unit economics are MEDIUM confidence. ARR composition is LOW confidence and requires company disclosure. Even if medium/low confidence findings are wrong, high confidence findings alone justify conditional investment structure.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
